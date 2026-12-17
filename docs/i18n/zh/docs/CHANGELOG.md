@@ -1,0 +1,53 @@
+<a id="changelog"></a>
+
+# 变更日志
+
+[English](../../../CHANGELOG.md) · 简体中文 · [日本語](../../ja/docs/CHANGELOG.md) · [한국어](../../ko/docs/CHANGELOG.md)
+
+ACE Music V1 Flash 的主要变更。版本号遵循[语义化版本](https://semver.org)规范。
+
+<a id="unreleased"></a>
+
+## 0.2.2
+
+- Cover 可以只升降人声八度，保持伴奏原调，也可以给整份乐谱移调。Apple 芯片上，SheetSage2 在长歌转谱过程中会定期释放闲置的 Metal 缓冲区。
+- 桌面端先选择保存位置，再开始编码。取消保存不会触发导出。修复 Windows 桌面端导出 JSON 参数时提示 HTTP 地址无效的问题。窄窗口下的曲库也会显示删除按钮。
+- 覆盖升级命令行时保留模型与设置。启动前会检查同目录的 Python 是否安装了 ACE Music。
+- 下载时沿用已保存的模型和目录，复用兼容的本地 MLX 权重并列出缺失文件。关闭自动调优后，手动指定的 MLX 精度仍然生效。
+- Windows 上的 Flash 会在预热前检查 vLLM 缓存路径。仅当长路径改名失败、短路径成功时，才会跳过 vLLM AOT，保留常规编译。
+- 桌面端可以选择自动下载更新，默认关闭。选择保持服务运行并退出时，会暂缓安装。
+
+## 0.2.1
+
+- Flash、YuE2 和 ACE-Step 1.0 / 1.5 支持加载本地 LoRA，可在创作页调节强度或卸载。
+- Flash 可以只预览 Plan，编辑六个字段后再生成歌曲。命令行支持 `acemusic plan` 和 `acemusic run --plan`。
+- Flash 原创歌曲支持导入和导出 JSON 参数。导入会核对当前 LoRA，只填入创作栏，生成仍需手动确认。
+- Flash 遇到连续重复的音乐 token 时，从重复片段之前重试。ROCm 下分块执行 PyTorch 解码器最后一层卷积，限制单次计算所需的临时内存。
+- 改进 Windows 歌曲删除、多显卡选择、8 GB Turing 显卡启动、解码精度选择和播放跳转。局部重新生成时保留原曲的循环深度。
+
+## 0.2.0
+
+- 在桌面端和命令行中新增 YuE2、ACE-Step 1.5 和 ACE-Step 1.0。可在创作区切换已安装的模型，在设置中调整配置。
+- 提示词可按来源筛选。生成时显示进度，曲库标注生成模型或上传来源。播放音量可单独调节，不影响导出。
+- 降低 Apple 芯片和 Intel GPU 上的内存占用，减少 PyTorch 音频生成中的重复计算。
+- 改进服务异常恢复、macOS 下的 FFmpeg 查找和 Linux AppImage 启动。限制其他网站访问本地 API。
+
+## 0.1.2
+
+- 设置页显示当前后端、硬件和显存用量限制。可以调整音频显存预算和 vLLM 缓存，查看启动参数覆盖了哪些已保存的限制。编辑时会保留手动设置的 drafter 和音频编译开关。
+- 用 `acemusic profile --save report.json` 保存性能报告及本次启动配置。修复了 PyTorch 返回不带前缀的 GPU 标识时，报告缺少显存数据的问题。
+- 上传歌曲后，可以用转录的乐谱生成翻唱。重播、切歌和停止时，播放控件会跟随当前歌曲。重启后可以删除滞留在队列中的失效记录。
+- T4、RTX 20 系列等 Turing 显卡默认使用 FP16。Transformers 会按已安装版本传入对应的缓存参数。
+- vLLM、nano-vLLM 和 Transformers 在生成计划时会排除音乐 token。音频预读失败时，会保留原始错误并取消进行中的语言模型请求。
+
+## 0.1.1
+
+- 新增桌面端更新和命令行更新检查。Apple 芯片设备下载 MLX 量化语言模型。音频解码器在传入 GPU 前先转换为 FP16。
+
+## 0.1.0
+
+- `acemusic` 程序：命令行、后台服务、网页、曲库和 HTTP API。
+- macOS、Linux 和 Windows 均可通过一行命令安装（`install.sh`、`install.ps1`）。
+- 三种后端：Apple 芯片使用 MLX；NVIDIA 和 AMD GPU 使用 vLLM 和 PyTorch；其他设备使用基于 llama.cpp 和 ggml 的 C++ 后端。
+- 支持流式生成、ABC 记谱法乐谱、根据转出的乐谱翻唱、从某处重新生成，以及导出 FLAC、MP3 和 WAV。
+- 提供 `acemusic profile`，用于为电脑测速；`skills/acemusic` 中提供了智能体技能。

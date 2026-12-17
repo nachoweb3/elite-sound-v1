@@ -1,0 +1,51 @@
+# Changelog
+
+English · [简体中文](i18n/zh/docs/CHANGELOG.md) · [日本語](i18n/ja/docs/CHANGELOG.md) · [한국어](i18n/ko/docs/CHANGELOG.md)
+
+Notable changes to ACE Music V1 Flash. Versions follow [Semantic Versioning](https://semver.org).
+
+<a id="unreleased"></a>
+
+## 0.2.2
+
+- Change the vocal octave of a cover while keeping the accompaniment in place, or transpose the whole score. SheetSage2 releases unused Metal buffers during long transcriptions on Apple silicon.
+- Choose where to save desktop audio before encoding begins. Cancelling skips the export. The desktop app saves JSON inputs directly, fixing an invalid HTTP address error on Windows. The delete button stays visible in compact libraries.
+- Upgrading the CLI preserves models and settings. Native startup checks that a nearby Python installation actually contains ACE Music.
+- Downloads use the saved model and folder, reuse compatible local MLX weights and report missing files. Manual MLX precision works with automatic tuning turned off.
+- On Windows, the Flash worker tests long vLLM cache paths before warmup. If only the long rename fails, it uses regular compilation without vLLM AOT.
+- Desktop updates can download automatically after you opt in. Quitting with the service still running defers installation.
+
+## 0.2.1
+
+- Load a local LoRA adapter for Flash, YuE2 or ACE-Step 1.0 / 1.5. Adjust its strength or remove it from Compose.
+- Preview a Flash plan without generating audio. Edit its six fields in Compose, or use `acemusic plan` and `acemusic run --plan`.
+- Save and import JSON inputs for original Flash songs. Import checks the active LoRA and fills the form without starting a song.
+- Retry stalled Flash music generation from the last good tokens. Split the final PyTorch decoder convolution into smaller blocks on ROCm to limit its temporary memory.
+- Improve Windows song deletion, multi-GPU selection, startup on 8 GB Turing GPUs, decoder precision selection and seeking during playback. Retakes keep the original loop depth.
+
+## 0.2.0
+
+- Install YuE2, ACE-Step 1.5 and ACE-Step 1.0 alongside Flash. Switch installed models from Compose and configure them in Settings.
+- Filter prompts by source, check generation progress and see which model made each song. Uploaded tracks have their own label. Adjust playback volume independently of exports.
+- Reduce memory use on Apple silicon and Intel GPUs and reuse work during PyTorch audio generation.
+- Improve service recovery, FFmpeg discovery on macOS and startup from Linux AppImages. The local API now rejects requests from other sites.
+
+## 0.1.2
+
+- Settings shows the active backend, hardware and memory limits. You can adjust the audio budget and vLLM cache, and see when launch arguments override saved limits. Editing the form preserves manual drafter and audio compilation choices.
+- Use `acemusic profile --save report.json` to save a benchmark with its launch settings. CUDA memory readings now work when PyTorch reports a GPU UUID without its prefix.
+- Generate a cover from the transcribed score of an uploaded song. Playback controls follow the selected song during replay, switching and stopping. Stranded queue entries can be deleted after a restart.
+- Turing GPUs such as the T4 and RTX 20 series use FP16 by default. Transformers now receives the cache argument supported by the installed version.
+- The planning stage excludes music tokens on vLLM, nano-vLLM and Transformers. Audio prefetch failures report the original error and cancel the pending language model request.
+
+## 0.1.1
+
+- Added desktop updates and a CLI update check. Apple silicon downloads the MLX-quantized language model. The audio decoder converts to FP16 before transfer to the GPU.
+
+## 0.1.0
+
+- The `acemusic` program: command line, background service, web page, library and HTTP API.
+- One-line install for macOS, Linux and Windows (`install.sh`, `install.ps1`).
+- Three backends: MLX on Apple silicon, vLLM and PyTorch on NVIDIA and AMD GPUs, C++ on llama.cpp and ggml for other devices.
+- Streaming generation, scores in ABC notation, covers from a transcribed score, retakes, and FLAC, MP3 and WAV export.
+- `acemusic profile` to benchmark a computer, and an agent skill in `skills/acemusic`.
