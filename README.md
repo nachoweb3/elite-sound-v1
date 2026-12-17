@@ -78,11 +78,17 @@ El motor instalado es **Demucs 4.1.0**, dentro del entorno Python gestionado por
 
 ### Elite Sound DAW
 
-- **Multipista local:** botón **DAW** en la barra superior, **Abrir en DAW** en cada canción terminada y **Open in DAW** en los resultados de separación. También se abre en `/daw.html`.
+- **Cómo abrirlo:** inicia el servicio con `acemusic service start` y abre `http://127.0.0.1:23765`. Pulsa **DAW** en la barra superior, **Abrir en DAW** en una canción terminada, **Open in DAW** en los resultados de separación, o abre directamente `http://127.0.0.1:23765/daw.html`.
 - **Pistas separadas e importación:** carga las pistas de una separación de Elite Sound o importa/arrastra WAV, MP3, FLAC, OGG, M4A, AAC u OPUS.
-- **Mezcla:** reproducción, pausa, detener, playhead en la línea de tiempo, waveforms, mute (`M`), solo (`S`), volumen por pista y master.
-- **Exportar:** renderiza la mezcla a WAV estéreo 16 bits a 48 kHz aplicando mute, solo, volumen y master. El audio no sale del equipo.
-- **Alcance:** DAW simplificado con Web Audio API, inspirado en el modelo multipista de [Ardour](https://github.com/Ardour/ardour); no es un fork compilado de Ardour. Guía: [docs/DAW.md](docs/DAW.md).
+- **Mezcla:** reproducción, pausa, detener, playhead en la línea de tiempo, waveforms, zoom, mute (`M`), solo (`S`), volumen, pan y EQ de 3 bandas por pista y master.
+- **Edición:** campos **Start** / **End** para recortar clips sin destruir el audio y botón **✂** para dividir en la posición del playhead.
+- **Plugins (FX):** rack de hasta 10 efectos por pista y en el master (EQ 3 bandas, compresor, reverb, delay, chorus, flanger, distorsión, filtro, tremolo y limiter), con parámetros, bypass y persistencia.
+- **Automatización:** carriles de volumen, pan y parámetros de plugins con curvas de puntos; se aplican en reproducción y exportación.
+- **Grabación:** graba una pista nueva con el micrófono mientras las pistas existentes suenan como acompañamiento (usa auriculares).
+- **MIDI:** entrada MIDI del navegador con sintetizador básico para monitorizar notas.
+- **Exportar:** renderiza la mezcla a WAV estéreo 16 bits a 48 kHz aplicando mute, solo, volumen, pan, EQ, plugins, automatización y master, con medidor de pico y aviso de clipping. El audio no sale del equipo.
+- **Proyectos:** guardado automático en el navegador (IndexedDB) y reapertura desde **Proyectos guardados**.
+- **Alcance:** DAW simplificado con Web Audio API, inspirado en el modelo multipista de [Ardour](https://github.com/Ardour/ardour); no es un fork compilado de Ardour y no admite plugins VST/AU externos. Guía: [docs/DAW.md](docs/DAW.md).
 
 ### Estudio, escritorio y línea de comandos
 
@@ -127,6 +133,40 @@ acemusic service start
 y abre **http://127.0.0.1:23765** en el navegador. La primera vez se descargan varios GB (unos 13 GB de modelos más el entorno). La instalación automática necesita una GPU NVIDIA; para AMD o una instalación manual, consulta [docs/WINDOWS.md](docs/WINDOWS.md).
 
 Para separar stems: entra en **Settings → Audio Separation Models**, descarga **HTDemucs 6-stem** (unos 52 MB, con confirmación), abre una canción y pulsa **Separate Audio**. Elige **Vocal Separation** (vocals + instrumental) o **Multi-Stem Separation** (hasta 6 stems), el formato y el destino. El original nunca se modifica y puedes descargar cada stem o todos en un ZIP. Guía completa: [docs/WINDOWS.md](docs/WINDOWS.md) y [docs/SEPARATION.md](docs/SEPARATION.md).
+
+### Si el servicio falla al cargar por poca VRAM
+
+Si `acemusic service start` termina con `Startup failed` o `acemusic ps --json` muestra `"readiness": "failed"`, revisa el final de `%USERPROFILE%\.config\acemusic\service.log`. Si aparece `Free memory on device cuda:0 ... less than desired GPU memory utilization (0.5, 3.0 GiB)`, falta VRAM libre: el modelo de lenguaje necesita unos **3 GiB libres**.
+
+1. Mira cuánta VRAM hay libre:
+
+   ```powershell
+   nvidia-smi --query-gpu=memory.free --format=csv
+   ```
+
+   También puedes ver qué programa usa la GPU en **Administrador de tareas → Rendimiento → GPU**.
+2. Cierra aplicaciones que usen GPU (LM Studio/Bionic, juegos, OBS, navegadores con muchas pestañas, fondos animados) hasta tener unos **3 GiB libres**. No cierres `dwm.exe`: es el escritorio de Windows.
+3. Reinicia el servicio:
+
+   ```powershell
+   acemusic service stop
+   acemusic service start
+   ```
+
+   Si `acemusic` no está en el `PATH` o usas una biblioteca personalizada:
+
+   ```powershell
+   & "$env:USERPROFILE\.local\bin\acemusic.exe" service stop
+   & "$env:USERPROFILE\.local\bin\acemusic.exe" service start --models "$env:USERPROFILE\.local\share\acemusic\models" --out "$env:USERPROFILE\.local\share\acemusic\outputs"
+   ```
+
+4. Comprueba que quedó listo:
+
+   ```powershell
+   acemusic ps --json
+   ```
+
+   Debe mostrar `"readiness": "ready"`. El DAW y la biblioteca pueden abrirse aunque la carga del modelo haya fallado, pero la generación no funciona hasta liberar VRAM y reiniciar el servicio. El separador de stems puede seguir funcionando en CPU.
 
 ### Desde el código fuente
 

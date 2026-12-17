@@ -126,6 +126,21 @@ La opción **Preserve the original song** está siempre activada: el audio origi
 
 Más detalle del separador, API y seguridad: [docs/SEPARATION.md](SEPARATION.md).
 
+## Abrir el DAW
+
+El **Elite Sound DAW** está integrado en la app y se abre en el navegador; no necesitas instalar otro programa.
+
+1. Inicia el servicio con `acemusic service start` y abre `http://127.0.0.1:23765`.
+2. Abre el DAW de una de estas formas:
+   - Pulsa **DAW** en la barra superior.
+   - Abre una canción terminada y pulsa **Abrir en DAW**: se cargan las pistas de su última separación completada.
+   - En los resultados de **Separate Audio**, pulsa **Open in DAW**: se cargan las pistas de ese trabajo.
+   - Abre directamente `http://127.0.0.1:23765/daw.html`.
+3. Si la canción no tiene separaciones, el DAW lo indica. Puedes importar archivos con **Importar pistas**, arrastrarlos al área de trabajo o usar **Cargar pistas separadas de Elite Sound**.
+4. Ajusta mute (`M`), solo (`S`), volumen por pista y master, y pulsa **Exportar mezcla WAV** para descargar la mezcla en WAV estéreo de 16 bits a 48 kHz.
+
+El DAW funciona con Web Audio API y el audio no sale del equipo. Es un editor simplificado inspirado en Ardour, no un fork compilado. Guía: [DAW.md](DAW.md).
+
 ## Actualizar y volver atrás
 
 - `acemusic update` comprueba si hay una release más nueva.
@@ -144,11 +159,54 @@ Más detalle del separador, API y seguridad: [docs/SEPARATION.md](SEPARATION.md)
 2. Borra `%USERPROFILE%\.local\bin\acemusic.exe` (y `acemusic.previous.exe` si existe).
 3. Opcional: borra `%USERPROFILE%\.local\share\acemusic` para eliminar modelos, ajustes y canciones generadas.
 
+## Si el servicio falla al cargar por poca VRAM
+
+Si `acemusic service start` muestra `Startup failed` o `acemusic ps --json` devuelve `"readiness": "failed"`, el servicio web puede seguir abierto, pero el modelo de generación no está listo. Revisa el final de `%USERPROFILE%\.config\acemusic\service.log`; si aparece:
+
+```text
+Free memory on device cuda:0 ... less than desired GPU memory utilization (0.5, 3.0 GiB)
+```
+
+significa que vLLM necesita unos **3 GiB de VRAM libre** y otra aplicación está usando la GPU.
+
+1. Consulta la VRAM libre:
+
+   ```powershell
+   nvidia-smi --query-gpu=memory.free --format=csv
+   ```
+
+   Para ver el uso por programa, abre **Administrador de tareas → Rendimiento → GPU**.
+2. Cierra aplicaciones que usen GPU (LM Studio/Bionic, juegos, OBS, navegadores, fondos animados) hasta tener unos **3 GiB libres**. No cierres `dwm.exe`: es el escritorio de Windows.
+3. Reinicia el servicio:
+
+   ```powershell
+   acemusic service stop
+   acemusic service start
+   ```
+
+   Si `acemusic` no está en el `PATH` o usas una biblioteca personalizada:
+
+   ```powershell
+   & "$env:USERPROFILE\.local\bin\acemusic.exe" service stop
+   & "$env:USERPROFILE\.local\bin\acemusic.exe" service start --models "$env:USERPROFILE\.local\share\acemusic\models" --out "$env:USERPROFILE\.local\share\acemusic\outputs"
+   ```
+
+4. Comprueba el estado:
+
+   ```powershell
+   acemusic ps --json
+   ```
+
+   Debe mostrar `"readiness": "ready"`.
+
+El separador de stems puede seguir funcionando en CPU aunque el modelo de generación no cargue. El DAW y la biblioteca también se pueden abrir, pero la generación de canciones nuevas espera a que el servicio esté listo.
+
 ## Problemas frecuentes
 
 | Problema | Solución |
 | --- | --- |
 | `acemusic` no se reconoce | Usa `& "$env:USERPROFILE\.local\bin\acemusic.exe"` o añade `%USERPROFILE%\.local\bin` al `PATH`. |
+| El servicio falla al iniciar por poca VRAM (`Startup failed` o `readiness: failed`) | Cierra apps que usen GPU hasta tener unos 3 GiB libres y reinicia el servicio; consulta [Si el servicio falla al cargar por poca VRAM](#si-el-servicio-falla-al-cargar-por-poca-vram). |
 | `acemusic setup` falla por GPU | La instalación automática necesita NVIDIA CUDA. En AMD, sigue [AMD GPU on Windows](INSTALL.md#amd-gpu-on-windows). |
 | No aparecen los modelos del separador | Ve a **Settings → Audio Separation Models** y descarga **HTDemucs 6-stem** con confirmación. |
 | El puerto 23765 está ocupado | Ejecuta `acemusic ps` para ver la dirección activa o detén el servicio con `acemusic service stop`. |

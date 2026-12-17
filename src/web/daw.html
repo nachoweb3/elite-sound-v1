@@ -22,9 +22,23 @@
     <span class="daw-byline">by <a href="https://x.com/nacho_web3_" target="_blank" rel="noopener">@nacho_web3_</a></span>
     <div class="daw-top-actions">
       <a class="daw-quiet" href="/">← Elite Sound</a>
-      <button id="daw-import" type="button" class="daw-primary">＋ Importar pistas</button>
+      <input id="daw-project-name" class="daw-project-name" type="text" value="Proyecto sin título" aria-label="Nombre del proyecto" spellcheck="false">
+      <button id="daw-record" type="button" class="daw-primary">● Grabar</button>
+      <button id="daw-import" type="button" class="daw-quiet">＋ Importar pistas</button>
       <input id="daw-files" type="file" accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a,.aac,.opus" multiple hidden>
-      <button id="daw-export" type="button" class="daw-quiet" disabled>Exportar mezcla WAV</button>
+      <details class="daw-menu" id="daw-menu">
+        <summary class="daw-quiet">☰ Menú</summary>
+        <div class="daw-menu-panel" role="menu">
+          <button id="daw-new" type="button" class="daw-menu-item">Nuevo proyecto</button>
+          <button id="daw-projects" type="button" class="daw-menu-item">Proyectos guardados</button>
+          <button id="daw-generate-ai" type="button" class="daw-menu-item" disabled>Generar con IA</button>
+          <button id="daw-master" type="button" class="daw-menu-item" disabled>Master IA</button>
+          <button id="daw-midi" type="button" class="daw-menu-item">MIDI</button>
+          <button id="daw-fx-master" type="button" class="daw-menu-item">FX Master</button>
+          <button id="daw-export" type="button" class="daw-menu-item" disabled>Exportar mezcla WAV</button>
+          <button id="daw-save-library" type="button" class="daw-menu-item" disabled>Guardar en biblioteca</button>
+        </div>
+      </details>
     </div>
   </header>
 
@@ -44,6 +58,11 @@
         <label for="daw-master-volume">Master</label>
         <input id="daw-master-volume" type="range" min="0" max="100" step="1" value="100">
         <span id="daw-master-value">100%</span>
+      </div>
+      <div class="daw-master">
+        <label for="daw-zoom">Zoom</label>
+        <input id="daw-zoom" type="range" min="1" max="8" step="0.5" value="1">
+        <span id="daw-zoom-value">1x</span>
       </div>
       <div class="daw-status" id="daw-status" role="status">Sin pistas</div>
     </section>
@@ -74,11 +93,47 @@
           </div>
           <p class="daw-hint">Las pistas se cargan desde la carpeta local de Elite Sound. Nada se sube a Internet.</p>
         </details>
+        <details class="daw-library" id="daw-fullsong">
+          <summary>Cargar canción de la galería (audio completo)</summary>
+          <div class="daw-library-body">
+            <select id="daw-song-full-select" aria-label="Canción de la galería">
+              <option value="">Cargando biblioteca…</option>
+            </select>
+            <button id="daw-load-song-full" type="button" class="daw-primary" disabled>Cargar pista</button>
+          </div>
+          <p class="daw-hint">Importa el audio completo de una canción como una pista del DAW.</p>
+        </details>
         <p class="daw-hint">También puedes arrastrar archivos de audio aquí.</p>
       </div>
     </section>
   </main>
 
+  <dialog id="daw-projects-dialog" class="daw-dialog">
+    <div class="daw-dialog-body">
+      <h2>Proyectos guardados</h2>
+      <ul id="daw-projects-list" class="daw-projects-list"></ul>
+      <p id="daw-projects-empty" class="daw-hint" hidden>No hay proyectos guardados.</p>
+      <div class="daw-dialog-actions">
+        <button id="daw-projects-close" type="button" class="daw-quiet">Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
+
+  <dialog id="daw-fx-dialog" class="daw-dialog">
+    <div class="daw-dialog-body">
+      <h2>Plugins (FX)</h2>
+      <p id="daw-fx-target" class="daw-hint"></p>
+      <div id="daw-fx-list"></div>
+      <div class="daw-fx-add">
+        <select id="daw-fx-add-type" aria-label="Añadir plugin"></select>
+        <button id="daw-fx-add" type="button" class="daw-primary">Añadir</button>
+      </div>
+      <div class="daw-dialog-actions">
+        <button id="daw-fx-close" type="button" class="daw-quiet">Cerrar</button>
+      </div>
+    </div>
+  </dialog>
   <script type="module" src="/daw.js"></script>
 </body>
 </html>
