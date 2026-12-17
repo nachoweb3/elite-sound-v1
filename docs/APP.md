@@ -2,7 +2,7 @@
 
 English · [简体中文](i18n/zh/docs/APP.md) · [日本語](i18n/ja/docs/APP.md) · [한국어](i18n/ko/docs/APP.md)
 
-ACE Music V1 Flash has one screen for making songs. The desktop app shows it in its own window; a browser shows the same page at `http://127.0.0.1:23765`. Both talk to the service on this computer that holds the models, and so does the [`acemusic` command](CLI.md): a song made in one appears in the others.
+Elite Sound V1 has one screen for making songs. The desktop app shows it in its own window; a browser shows the same page at `http://127.0.0.1:23765`. Both talk to the service on this computer that holds the models, and so does the [`acemusic` command](CLI.md): a song made in one appears in the others.
 
 - [Open it](#open-it)
 - [The first start of the desktop app](#the-first-start-of-the-desktop-app)
@@ -15,7 +15,7 @@ ACE Music V1 Flash has one screen for making songs. The desktop app shows it in 
 - [Cover a song](#cover-a-song)
 - [The library](#the-library)
 - [Settings](#settings)
-- [Stop ACE Music](#stop-ace-music)
+- [Stop Elite Sound V1](#stop-elite-sound-v1)
 - [The desktop window and the tray](#the-desktop-window-and-the-tray)
 - [When something is wrong](#when-something-is-wrong)
 
@@ -23,7 +23,7 @@ ACE Music V1 Flash has one screen for making songs. The desktop app shows it in 
 
 | You have | Do this |
 | --- | --- |
-| The desktop app | Open **ACE Music**. It starts the service and shows the page when the models are ready. |
+| The desktop app | Open **Elite Sound V1**. It starts the service and shows the page when the models are ready. |
 | The command only | Run `acemusic service start`, then open `http://127.0.0.1:23765` in a browser. `acemusic ps` prints the address if it is another one. |
 
 The page follows your preferred browser language. Use the language menu at the top right to switch languages. Your browser remembers the choice. A link can also set it: `?lang=ja` opens the page in Japanese and saves that choice.
@@ -91,7 +91,7 @@ Three buttons at the top of **Compose**:
 | Button | What it does |
 | --- | --- |
 | Dice | Fills in a random example |
-| Book | Opens the prompt library: **Examples** that come with ACE Music, and **Mine**, the ones you saved |
+| Book | Opens the prompt library: **Examples** that come with Elite Sound V1, and **Mine**, the ones you saved |
 | Bookmark | Saves the description and lyrics you have typed as a prompt of your own |
 
 Saved prompts can be renamed, edited and deleted under **Mine**. The command shares them: `acemusic examples --mine`.
@@ -170,13 +170,13 @@ A click on a song makes it the current song. In **Current song**, **Workspace** 
 
 In **Current song**, choose **Delete song**, or press the bin on the song's row in the library, and confirm to permanently remove the song, its library files and all playlist entries. Copies you downloaded stay on disk. A song that is still being made can be deleted once it has stopped or finished.
 
-The songs are files in the audio folder shown in **Settings**. They stay there when ACE Music is updated or removed.
+The songs are files in the audio folder shown in **Settings**. They stay there when Elite Sound V1 is updated or removed.
 
 ## Settings
 
 <p align="center"><img src="images/app-settings.png" width="900" alt="The Settings dialog: How the models run, Folders, Service with a Stop the service button, and Save and restart the service"></p>
 
-<p align="center"><b>Settings.</b> How the models run and the two folders are saved together with <b>Save and restart the service</b>. <b>Stop the service</b> shuts ACE Music's models down.</p>
+<p align="center"><b>Settings.</b> How the models run and the two folders are saved together with <b>Save and restart the service</b>. <b>Stop the service</b> shuts Elite Sound V1's models down.</p>
 
 | Section | What it sets |
 | --- | --- |
@@ -187,9 +187,9 @@ The songs are files in the audio folder shown in **Settings**. They stay there w
 
 Saving restarts the service, which loads the models again. It is refused while a song is being generated.
 
-## Stop ACE Music
+## Stop Elite Sound V1
 
-While ACE Music runs, the models stay in memory so that the next song starts at once. Stopping it gives that memory back.
+While Elite Sound V1 runs, the models stay in memory so that the next song starts at once. Stopping it gives that memory back.
 
 | You use | To stop |
 | --- | --- |
@@ -201,7 +201,7 @@ A song that is being generated when the service stops ends where it is; what it 
 
 If none of these works, end the `acemusic` process with the system's own tool (Activity Monitor on a Mac, Task Manager on Windows, `kill` on Linux). The model processes it started end with it.
 
-To use ACE Music again, open the desktop app, or run `acemusic service start` and reload the page.
+To use Elite Sound V1 again, open the desktop app, or run `acemusic service start` and reload the page.
 
 ## The desktop window and the tray
 
@@ -224,7 +224,7 @@ Where the app keeps its Python environment, how upgrades work and how to build t
 | What you see | What to do |
 | --- | --- |
 | **Warming up** for a long time | The models are loading; the first load after a download is the slowest. If it does not finish, read `~/.config/acemusic/service.log`. |
-| **Warm-up failed** | Read the service log. Check in **Settings** that the model folder is the right one, then stop and start ACE Music. |
+| **Warm-up failed** | Read the service log. Check in **Settings** that the model folder is the right one, then stop and start Elite Sound V1. |
 | **Generate** is greyed out | The models are not ready yet; wait for **Ready** in the top bar |
 | "The local service was updated; this page is still the older version" | Press **Reload page** |
 | The browser cannot open the page | The service is not running. Open the desktop app or run `acemusic service start`. `acemusic ps` prints the address. |

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ACE Music Flash Speed</title>
-<meta name="description" content="ACE Music V1 Flash inference speed compared with YuE2 and ACE-Step 1.5 XL on the same devices.">
+<title>Elite Sound V1 Speed</title>
+<meta name="description" content="Elite Sound V1 inference speed compared with YuE2 and ACE-Step 1.5 XL on the same devices.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -155,7 +155,7 @@ footer { color: var(--muted); font-size: 13px; padding: 10px 0 48px; }
         <rect x="14" y="7" width="3" height="12" rx="1.5" fill="var(--flash)"/>
         <rect x="20" y="10" width="3" height="6" rx="1.5" fill="var(--flash)"/>
       </svg>
-      ACE Music V1 Flash
+      Elite Sound V1
     </div>
     <label class="lang"><select id="language" aria-label="Language">
       <option value="en" lang="en" data-label="Language">English</option>
@@ -234,7 +234,7 @@ window.BENCH = {"date": "2026-11-29", "songs": 10, "rows": [{"model": "flash", "
 const siteTranslations = {
   "ja": {
     "heroTitle": "書き込み中に再生",
-    "heroLead": "ACE Music V1 Flash は生成中の音声を順次再生できます。M5 Max 搭載ノート 1 台で 10 曲を測定したところ、最初の音が聞こえるまで平均 10.7 秒。平均 3 分 40 秒の曲が約 55 秒で完成しました。以下では同じ機器・楽曲での ACE-Step 1.5 XL の実測値、Web アプリで計測した Suno v6 の所要時間、YuE2 の公表値を比較します。",
+    "heroLead": "Elite Sound V1 は生成中の音声を順次再生できます。M5 Max 搭載ノート 1 台で 10 曲を測定したところ、最初の音が聞こえるまで平均 10.7 秒。平均 3 分 40 秒の曲が約 55 秒で完成しました。以下では同じ機器・楽曲での ACE-Step 1.5 XL の実測値、Web アプリで計測した Suno v6 の所要時間、YuE2 の公表値を比較します。",
     "timelineTitle": "生成から音を聞くまでの時間",
     "timelineSub": "各レーンはモデルの実行方法の一つです。時間は左から右へ進みます。破線部分は待ち状態、色付きのブロックは曲が生成されている間、再生されている時間、ドットは曲が完全に書き込まれた時を示します。これは、10曲の平均値です。細い線は標準偏差を表します。",
     "tableTitle": "すべての数値",
@@ -258,7 +258,7 @@ const siteTranslations = {
     "whole": "全曲",
     "pending": "待機中",
     "swaps": "メモリ不足、スワップ",
-    "groupFlash": "ACE Music V1 Flash",
+    "groupFlash": "Elite Sound V1",
     "groupXl": "ACE-Step 1.5 XL ターボ",
     "groupYue": "YuE2",
     "tagFlash": "このプロジェクト",
@@ -291,7 +291,7 @@ const siteTranslations = {
     "qualityTitle": "YuE2よりも説明をより正確に追従",
     "qualitySub": "WildSongBench、192プロンプト、1曲ごとにプロンプトと元のシード、スコアありとなし。YuE2は公式のyue2-infer0.1.5で、デフォルトのレシピとYuE2-Vaeを使用。どちらもクラッサーフリーガイダンスを使用しない。AllMusicCapsとQ3Oは、曲が説明に合致するかどうかを判断し、Flashは両方で高いスコアを獲得。YuE2はMuQ-MuLanで高いスコア。SongBenchはほぼ同じ。",
     "qMetric": "指標",
-    "qFlash": "ACE Music V1 Flash",
+    "qFlash": "Elite Sound V1",
     "qYue": "YuE2",
     "qWith": "スコアあり",
     "qWithout": "なし",
@@ -355,7 +355,7 @@ const siteTranslations = {
   },
   "ko": {
     "heroTitle": "쓰면서 재생",
-    "heroLead": "ACE Music V1 Flash는 곡을 만드는 동안 바로 재생합니다. M5 Max 노트북 한 대에서 10곡을 측정한 결과, 첫 소리까지 평균 10.7초가 걸렸고 평균 길이 3분 40초의 곡이 약 55초 만에 완성됐습니다. 아래에는 같은 기기와 곡으로 측정한 ACE-Step 1.5 XL, 웹 앱에서 측정한 Suno v6, YuE2가 발표한 속도를 함께 실었습니다.",
+    "heroLead": "Elite Sound V1는 곡을 만드는 동안 바로 재생합니다. M5 Max 노트북 한 대에서 10곡을 측정한 결과, 첫 소리까지 평균 10.7초가 걸렸고 평균 길이 3분 40초의 곡이 약 55초 만에 완성됐습니다. 아래에는 같은 기기와 곡으로 측정한 ACE-Step 1.5 XL, 웹 앱에서 측정한 Suno v6, YuE2가 발표한 속도를 함께 실었습니다.",
     "timelineTitle": "생성 버튼을 누르기부터 소리를 듣기까지",
     "timelineSub": "각 경로는 모델을 실행하는 한 가지 방법입니다; 시간은 왼쪽에서 오른쪽으로 진행됩니다. 끊어진 부분은 대기하는 상태, 색상 블록은 노래가 생성되는 동안 재생되는 시간, 점은 전체 노래가 쓰여진 시점을 나타냅니다. 이는 10 노래에 대해 의미하며, 얇은 선은 표준 편차입니다.",
     "tableTitle": "모든 숫자",
@@ -379,7 +379,7 @@ const siteTranslations = {
     "whole": "전체 트랙",
     "pending": "대기 중",
     "swaps": "메모리가 부족, 스왑",
-    "groupFlash": "ACE Music V1 Flash",
+    "groupFlash": "Elite Sound V1",
     "groupXl": "ACE-Step 1.5 XL 터보",
     "groupYue": "YuE2",
     "tagFlash": "이 프로젝트",
@@ -412,7 +412,7 @@ const siteTranslations = {
     "qualityTitle": "YuE2보다 설명에 더 가깝게 따름",
     "qualitySub": "WildSongBench, 192 프롬프트, 프롬프트당 한 곡, 원래 시드, 점수와 함께. YuE2는 공식적인 yue2-infer 0.1.5이며, 기본 레시피와 YuE2-Vae를 사용합니다. 둘 다 분류자 없는 가이드 방식을 사용하지 않습니다. AllMusicCaps 및 Q3O는 노래가 설명에 맞는지 판단하고, Flash는 둘 다에서 더 높은 점수를 받으며, YuE2는 MuQ-MuLan에서 더 높고, SongBench는 거의 같습니다.",
     "qMetric": "지표",
-    "qFlash": "ACE Music V1 Flash",
+    "qFlash": "Elite Sound V1",
     "qYue": "YuE2",
     "qWith": "점수와 함께",
     "qWithout": "없이",
@@ -476,7 +476,7 @@ const siteTranslations = {
   },
   "es": {
     "heroTitle": "Reproduce mientras escribe",
-    "heroLead": "ACE Music V1 Flash reproduce la música mientras la genera. En un portátil M5 Max, las primeras notas de 10 canciones se oyeron tras 10,7 s de media y las canciones, de 3 min 40 s de media, se completaron en unos 55 s. Medimos ACE-Step 1.5 XL en el mismo equipo con las mismas canciones y Suno v6 en su aplicación web. Para YuE2 mostramos la velocidad publicada.",
+    "heroLead": "Elite Sound V1 reproduce la música mientras la genera. En un portátil M5 Max, las primeras notas de 10 canciones se oyeron tras 10,7 s de media y las canciones, de 3 min 40 s de media, se completaron en unos 55 s. Medimos ACE-Step 1.5 XL en el mismo equipo con las mismas canciones y Suno v6 en su aplicación web. Para YuE2 mostramos la velocidad publicada.",
     "timelineTitle": "Desde presionar generar hasta escuchar sonido",
     "timelineSub": "Cada carril es una forma de ejecutar un modelo; el tiempo corre de izquierda a derecha. El tramo discontinuo es de espera, el bloque de color es el tiempo que la canción está reproduciendo mientras se está generando, el punto es cuando toda la canción se ha escrito. Se refiere a más de 10 canciones; la línea delgada es una desviación estándar.",
     "tableTitle": "Todos los números",
@@ -500,7 +500,7 @@ const siteTranslations = {
     "whole": "toda la canción",
     "pending": "pendiente",
     "swaps": "sin memoria, intercambio",
-    "groupFlash": "ACE Music V1 Flash",
+    "groupFlash": "Elite Sound V1",
     "groupXl": "ACE-Step 1.5 XL turbo",
     "groupYue": "YuE2",
     "tagFlash": "este proyecto",
@@ -533,7 +533,7 @@ const siteTranslations = {
     "qualityTitle": "Sigue la descripción más de cerca que YuE2",
     "qualitySub": "WildSongBench, 192 indicaciones, una canción por indicación con su semilla original, con y sin la partitura. YuE2 es el modelo oficial yue2-infer 0.1.5 con su receta predeterminada y YuE2-Vae; ninguno utiliza la guía sin clasificación. AllMusicCaps y Q3O juzgan si la canción sigue la descripción, y Flash obtiene una puntuación más alta en ambos; YuE2 es más alto en MuQ-MuLan; SongBench es similar.",
     "qMetric": "Métrica",
-    "qFlash": "ACE Music V1 Flash",
+    "qFlash": "Elite Sound V1",
     "qYue": "YuE2",
     "qWith": "con puntuación",
     "qWithout": "sin",
@@ -597,7 +597,7 @@ const siteTranslations = {
   },
   "fr": {
     "heroTitle": "Joue pendant l'écriture",
-    "heroLead": "ACE Music V1 Flash diffuse la musique pendant sa génération. Sur un seul portable M5 Max, les premières mesures de 10 morceaux sont audibles après 10,7 s en moyenne. Un morceau de 3 min 40 s en moyenne est prêt en environ 55 s. Nous avons mesuré ACE-Step 1.5 XL sur la même machine avec les mêmes morceaux et chronométré Suno v6 dans son application web. Pour YuE2, nous reprenons les chiffres publiés.",
+    "heroLead": "Elite Sound V1 diffuse la musique pendant sa génération. Sur un seul portable M5 Max, les premières mesures de 10 morceaux sont audibles après 10,7 s en moyenne. Un morceau de 3 min 40 s en moyenne est prêt en environ 55 s. Nous avons mesuré ACE-Step 1.5 XL sur la même machine avec les mêmes morceaux et chronométré Suno v6 dans son application web. Pour YuE2, nous reprenons les chiffres publiés.",
     "timelineTitle": "De la pression sur \"générer\" à l'écoute du son",
     "timelineSub": "Chaque voie est une façon de faire fonctionner un modèle ; le temps s'écoule de gauche à droite. La portion en pointillés est en attente, le bloc coloré est le temps pendant lequel la chanson est en cours de génération, le point est lorsque la chanson est entièrement écrite. Cela concerne plus de 10 chansons ; la ligne fine représente une écart-type.",
     "tableTitle": "Tous les chiffres",
@@ -621,7 +621,7 @@ const siteTranslations = {
     "whole": "toute la chanson",
     "pending": "en attente",
     "swaps": "manque de mémoire, swapping",
-    "groupFlash": "ACE Music V1 Flash",
+    "groupFlash": "Elite Sound V1",
     "groupXl": "ACE-Step 1.5 XL turbo",
     "groupYue": "YuE2",
     "tagFlash": "ce projet",
@@ -654,7 +654,7 @@ const siteTranslations = {
     "qualityTitle": "Suit plus étroitement la description que YuE2",
     "qualitySub": "WildSongBench, 192 requêtes, une chanson par requête avec sa graine originale, avec et sans la partition. YuE2 est le modèle officiel yue2-infer 0.1.5 avec sa recette par défaut et YuE2-Vae; aucun n'utilise la guidance sans classificateur. AllMusicCaps et Q3O évaluent si la chanson correspond à la description, et Flash obtient un score plus élevé sur les deux; YuE2 est plus élevé sur MuQ-MuLan; SongBench est à peu près égal.",
     "qMetric": "Métrique",
-    "qFlash": "ACE Music V1 Flash",
+    "qFlash": "Elite Sound V1",
     "qYue": "YuE2",
     "qWith": "avec score",
     "qWithout": "sans",
@@ -718,7 +718,7 @@ const siteTranslations = {
   },
   "pt-BR": {
     "heroTitle": "Toca enquanto escreve",
-    "heroLead": "O ACE Music V1 Flash reproduz a música enquanto ela é gerada. Em um notebook M5 Max, as primeiras notas de 10 músicas foram ouvidas após 10,7 s em média. As músicas, com duração média de 3 min e 40 s, ficaram prontas em cerca de 55 s. Medimos o ACE-Step 1.5 XL no mesmo computador com as mesmas músicas e o Suno v6 no aplicativo web. Para o YuE2, mostramos a velocidade publicada.",
+    "heroLead": "O Elite Sound V1 reproduz a música enquanto ela é gerada. Em um notebook M5 Max, as primeiras notas de 10 músicas foram ouvidas após 10,7 s em média. As músicas, com duração média de 3 min e 40 s, ficaram prontas em cerca de 55 s. Medimos o ACE-Step 1.5 XL no mesmo computador com as mesmas músicas e o Suno v6 no aplicativo web. Para o YuE2, mostramos a velocidade publicada.",
     "timelineTitle": "De pressionar \"gerar\" até ouvir o som",
     "timelineSub": "Cada faixa é uma forma de executar um modelo; o tempo corre da esquerda para a direita. O trecho tracejado está aguardando, o bloco colorido é o tempo em que a música está tocando enquanto ainda está sendo gerada, o ponto é quando a música está totalmente escrita. Refere-se a mais de10 músicas; a linha fina é uma desvio padrão.",
     "tableTitle": "Todos os números",
@@ -742,7 +742,7 @@ const siteTranslations = {
     "whole": "toda a música",
     "pending": "pendente",
     "swaps": "sem memória, trocando",
-    "groupFlash": "ACE Music V1 Flash",
+    "groupFlash": "Elite Sound V1",
     "groupXl": "ACE-Step 1.5 XL turbo",
     "groupYue": "YuE2",
     "tagFlash": "este projeto",
@@ -775,7 +775,7 @@ const siteTranslations = {
     "qualityTitle": "Segue a descrição de forma mais precisa do que YuE2",
     "qualitySub": "WildSongBench, 192 solicitações, uma música por solicitação com sua semente original, com e sem a partitura. YuE2 é a versão oficial do yue2-infer 0.1.5 com sua receita padrão e YuE2-Vae; nenhum utiliza a orientação sem classificador. AllMusicCaps e Q3O avaliam se a música segue a descrição, e Flash tem uma pontuação mais alta em ambos; YuE2 é mais alta em MuQ-MuLan; SongBench é praticamente igual.",
     "qMetric": "Métrica",
-    "qFlash": "ACE Music V1 Flash",
+    "qFlash": "Elite Sound V1",
     "qYue": "YuE2",
     "qWith": "com pontuação",
     "qWithout": "sem",
@@ -839,7 +839,7 @@ const siteTranslations = {
   },
   "ru": {
     "heroTitle": "Воспроизводит во время записи",
-    "heroLead": "ACE Music V1 Flash воспроизводит музыку по мере генерации. На одном ноутбуке M5 Max первые такты 10 песен прозвучали в среднем через 10,7 с, а песни средней длительностью 3 мин 40 с были готовы примерно за 55 с. ACE-Step 1.5 XL измеряли на том же устройстве и тех же песнях, Suno v6 — в его веб-приложении. Для YuE2 приведены опубликованные данные.",
+    "heroLead": "Elite Sound V1 воспроизводит музыку по мере генерации. На одном ноутбуке M5 Max первые такты 10 песен прозвучали в среднем через 10,7 с, а песни средней длительностью 3 мин 40 с были готовы примерно за 55 с. ACE-Step 1.5 XL измеряли на том же устройстве и тех же песнях, Suno v6 — в его веб-приложении. Для YuE2 приведены опубликованные данные.",
     "timelineTitle": "От нажатия \"сгенерировать\" до прослушивания звука",
     "timelineSub": "Каждая полоса - это один способ запуска модели; время идет слева направо. Пунктирная полоса - ожидание, цветной блок - время, в течение которого играет песня, пока она генерируется, точка - когда вся песня записана. Относится к 10 песням; тонкая линия - стандартное отклонение.",
     "tableTitle": "Все числа",
@@ -863,7 +863,7 @@ const siteTranslations = {
     "whole": "вся песня",
     "pending": "в ожидании",
     "swaps": "не хватает памяти, использование swap",
-    "groupFlash": "ACE Music V1 Flash",
+    "groupFlash": "Elite Sound V1",
     "groupXl": "ACE-Step 1.5 XL turbo",
     "groupYue": "YuE2",
     "tagFlash": "этот проект",
@@ -896,7 +896,7 @@ const siteTranslations = {
     "qualityTitle": "Более точно следует за описанием, чем YuE2",
     "qualitySub": "WildSongBench, 192 подсказки, одна песня на подсказку с исходным зерном, с и без ноты. YuE2 - это официальный yue2-инференс 0.1.5 со своей стандартной рецептой и YuE2-Vae; ни один из них не использует guidance без классификатора. AllMusicCaps и Q3O оценивают, соответствует ли песня описанию, и Flash получает более высокие оценки; YuE2 выше в MuQ-MuLan; SongBench примерно одинаковы.",
     "qMetric": "Метрика",
-    "qFlash": "ACE Music V1 Flash",
+    "qFlash": "Elite Sound V1",
     "qYue": "YuE2",
     "qWith": "с оценкой",
     "qWithout": "без",
@@ -960,7 +960,7 @@ const siteTranslations = {
   },
   "ar": {
     "heroTitle": "يتم التشغيل أثناء الكتابة",
-    "heroLead": "يتيح ACE Music V1 Flash الاستماع إلى الأغنية أثناء توليدها. في اختبار شمل 10 أغانٍ على حاسوب محمول واحد بمعالج M5 Max، بلغ متوسط زمن سماع أول مقطع 10.7 ثانية. واكتمل توليد الأغاني، التي بلغ متوسط مدتها 3 دقائق و40 ثانية، في نحو 55 ثانية. اختبرنا ACE-Step 1.5 XL على الجهاز نفسه وبالأغاني نفسها، وقسنا زمن Suno v6 في تطبيقه على الويب. أما أرقام YuE2 فهي الأرقام المنشورة.",
+    "heroLead": "يتيح Elite Sound V1 الاستماع إلى الأغنية أثناء توليدها. في اختبار شمل 10 أغانٍ على حاسوب محمول واحد بمعالج M5 Max، بلغ متوسط زمن سماع أول مقطع 10.7 ثانية. واكتمل توليد الأغاني، التي بلغ متوسط مدتها 3 دقائق و40 ثانية، في نحو 55 ثانية. اختبرنا ACE-Step 1.5 XL على الجهاز نفسه وبالأغاني نفسها، وقسنا زمن Suno v6 في تطبيقه على الويب. أما أرقام YuE2 فهي الأرقام المنشورة.",
     "timelineTitle": "من الضغط على إنشاء إلى سماع الصوت",
     "timelineSub": "كل مسار هو طريقة واحدة لتشغيل نموذج؛ يتدفق الوقت من اليسار إلى اليمين. يمثل المسار المتقطع الانتظار، ويمثل الكتلة الملونة الوقت الذي يتم فيه تشغيل الأغنية أثناء إنشائها، ويمثل النقطة الوقت الذي يتم فيه كتابة الأغنية بأكملها. يعني على 10 أغاني؛ الخط الرقيق يمثل الانحراف المعياري.",
     "tableTitle": "جميع الأرقام",
@@ -984,7 +984,7 @@ const siteTranslations = {
     "whole": "الأغنية بأكملها",
     "pending": "قيد الانتظار",
     "swaps": "نفاد الذاكرة، التبديل",
-    "groupFlash": "ACE Music V1 Flash",
+    "groupFlash": "Elite Sound V1",
     "groupXl": "ACE-Step 1.5 XL طاقة عالية",
     "groupYue": "YuE2",
     "tagFlash": "هذا المشروع",
@@ -1017,7 +1017,7 @@ const siteTranslations = {
     "qualityTitle": "يتبع الوصف بشكل أقرب من YuE2",
     "qualitySub": "WildSongBench، 192، طلب واحد لكل أغنية مع بذرة الأصلية، مع و بدون النوتات الموسيقية. YuE2 هو الإصدار الرسمي لـ yue2-infer 0.1.5 مع الوصفة الافتراضية و YuE2-Vae؛ لا يستخدم أي من الطريقتين. AllMusicCaps و Q3O تقيّم ما إذا كانت الأغنية تتبع الوصف، و Flash تحصل على درجة أعلى في كلتا الحالتين؛ YuE2 أعلى في MuQ-MuLan؛ SongBench متقاربة.",
     "qMetric": "مقياس",
-    "qFlash": "ACE Music V1 Flash",
+    "qFlash": "Elite Sound V1",
     "qYue": "YuE2",
     "qWith": "مع النتيجة",
     "qWithout": "بدون",
@@ -1081,7 +1081,7 @@ const siteTranslations = {
   },
   "hi": {
     "heroTitle": "लिखते समय चलाएं",
-    "heroLead": "ACE Music V1 Flash गीत बनते ही उसे सुनाना शुरू कर देता है। एक M5 Max लैपटॉप पर 10 गीतों के परीक्षण में शुरुआती धुन औसतन 10.7 सेकंड में सुनाई दी। औसतन 3 मिनट 40 सेकंड लंबे गीत करीब 55 सेकंड में पूरे बने। नीचे ACE-Step 1.5 XL को उसी मशीन पर उन्हीं गीतों से मापा गया है। Suno v6 का समय उसके वेब ऐप में मापा गया, जबकि YuE2 के लिए प्रकाशित गति दी गई है।",
+    "heroLead": "Elite Sound V1 गीत बनते ही उसे सुनाना शुरू कर देता है। एक M5 Max लैपटॉप पर 10 गीतों के परीक्षण में शुरुआती धुन औसतन 10.7 सेकंड में सुनाई दी। औसतन 3 मिनट 40 सेकंड लंबे गीत करीब 55 सेकंड में पूरे बने। नीचे ACE-Step 1.5 XL को उसी मशीन पर उन्हीं गीतों से मापा गया है। Suno v6 का समय उसके वेब ऐप में मापा गया, जबकि YuE2 के लिए प्रकाशित गति दी गई है।",
     "timelineTitle": "उत्पन्न करने से लेकर ध्वनि सुनने तक",
     "timelineSub": "प्रत्येक लेन एक मॉडल चलाने का एक तरीका है; समय बाएं से दाएं चलता है। डैश वाली रेखा प्रतीक्षा कर रही है, रंगीन ब्लॉक वह समय है जब गाना अभी भी उत्पन्न हो रहा है, बिंदु वह समय है जब पूरा गाना लिखा जाता है। इसका मतलब है कि 10 गानों के लिए; पतली रेखा एक मानक विचलन है।",
     "tableTitle": "सभी संख्याएँ",
@@ -1105,7 +1105,7 @@ const siteTranslations = {
     "whole": "पूरा गाना",
     "pending": "लंबित",
     "swaps": "मेमोरी से बाहर, स्वैपिंग",
-    "groupFlash": "ACE Music V1 Flash",
+    "groupFlash": "Elite Sound V1",
     "groupXl": "ACE-Step 1.5 XL टर्बो",
     "groupYue": "YuE2",
     "tagFlash": "यह परियोजना",
@@ -1138,7 +1138,7 @@ const siteTranslations = {
     "qualityTitle": "विवरण के अधिक बारीकी से पालन करता है। YuE2",
     "qualitySub": "WildSongBench, 192 संकेत, एक गीत प्रति संकेत, मूल बीज के साथ, स्कोर के साथ और बिना।  YuE2 आधिकारिक yue2-infer 0.1.5, जिसमें डिफ़ॉल्ट नुस्खा और YuE2-Vae शामिल हैं; न तो क्लासिफायर-फ्री गाइडेंस का उपयोग करते हैं।  AllMusicCaps और Q3O यह आंकते हैं कि क्या गीत विवरण का पालन करता है, और Flash दोनों पर उच्च स्कोर करता है; YuE2 MuQ-MuLan पर उच्च है; SongBench लगभग बराबर है।",
     "qMetric": "मीट्रिक",
-    "qFlash": "ACE Music V1 Flash",
+    "qFlash": "Elite Sound V1",
     "qYue": "YuE2",
     "qWith": "स्कोर के साथ",
     "qWithout": "बिना",
@@ -1207,7 +1207,7 @@ const siteTranslations = {
 const TEXT = {
   zh: {
     heroTitle: "边生成，边播放",
-    heroLead: "ACE Music V1 Flash 流式生成：10 首歌平均 10.7 秒就能听到第一段，平均 3 分 40 秒的歌约 55 秒写完，只用一台 M5 Max 笔记本。下面是和 ACE-Step 1.5 XL 在同一台设备、同一组歌上的实测，Suno v6 网页端的实测，以及 YuE2 官方公布的速度。",
+    heroLead: "Elite Sound V1 流式生成：10 首歌平均 10.7 秒就能听到第一段，平均 3 分 40 秒的歌约 55 秒写完，只用一台 M5 Max 笔记本。下面是和 ACE-Step 1.5 XL 在同一台设备、同一组歌上的实测，Suno v6 网页端的实测，以及 YuE2 官方公布的速度。",
     timelineTitle: "从按下生成到听到声音",
     timelineSub: "每条泳道是一种运行方式，从左到右是时间。虚线段是等待，色块是边生成边播放的区间，黑点是整首写完。数值为 10 首歌的平均，细线是一个标准差。",
     tableTitle: "完整指标",
@@ -1219,7 +1219,7 @@ const TEXT = {
     colSystem: "系统", colTotal: "总耗时", colFirst: "首帧", colRtf: "RTF", colSpeed: "实时倍速", colTok: "LM 速度",
     colMem: "峰值内存", unitS: "秒", unitTok: "tok/s", unitX: "× 实时", unitGiB: "GiB",
     streaming: "流式", whole: "整首", pending: "待测", swaps: "内存不足、换页",
-    groupFlash: "ACE Music V1 Flash", groupXl: "ACE-Step 1.5 XL turbo", groupYue: "YuE2",
+    groupFlash: "Elite Sound V1", groupXl: "ACE-Step 1.5 XL turbo", groupYue: "YuE2",
     tagFlash: "本项目", tagXl: "同门上一代，8 步 turbo",
     emptyTitle: "这台设备的数据还在测",
     emptyBody: "测试脚本已经就绪，测完后这里会补上 Flash 和 ACE-Step 1.5 XL 的同口径结果。",
@@ -1235,7 +1235,7 @@ const TEXT = {
     colDevice: "设备", colTflops: "BF16 算力", colRatio: "相对 4090",
     qualityTitle: "比 YuE2 更遵从描述",
     qualitySub: "WildSongBench 192 条提示，每条用原种子生成一首，开、关乐谱各一遍。YuE2 为官方 yue2-infer 0.1.5 默认配方加 YuE2-Vae，两边都不用 CFG。AllMusicCaps 与 Q3O 衡量是否遵从描述，Flash 在这两项上更高；MuQ-MuLan 上 YuE2 更高；SongBench 两者相当。",
-    qMetric: "指标", qFlash: "ACE Music V1 Flash", qYue: "YuE2", qWith: "开乐谱", qWithout: "关乐谱", qHigher: "越高越好",
+    qMetric: "指标", qFlash: "Elite Sound V1", qYue: "YuE2", qWith: "开乐谱", qWithout: "关乐谱", qHigher: "越高越好",
     sunoTitle: "Suno v6 实测",
     sunoSub: "2026-11-29 在网页端用 custom 模式实测，描述和歌词与上面 10 首相同（第 1、2 首当时尚未接入计时，用其余 8 首）。从点击 Create 起计时，每 0.5 秒查询一次每首的状态：变为 streaming 即可开始播放，变为 complete 即整首完成。每次请求生成两首，表中按 16 首统计，另给出每次请求的最早可播与两首都完成。Suno 是云端服务，跑在数据中心 GPU 上，时间含网络与排队，与本地设备不是同口径。",
     sunoLaneMeta: "云端 · 网页端 custom · 流式",
@@ -1259,7 +1259,7 @@ const TEXT = {
   },
   en: {
     heroTitle: "Plays while it writes",
-    heroLead: "ACE Music V1 Flash streams: across 10 songs you hear the first bars after 10.7 s on average, and songs averaging 3 min 40 s are fully written in about 55 s, on a single M5 Max laptop. Below, ACE-Step 1.5 XL is measured on the same device with the same songs, Suno v6 is timed in its web app, and YuE2's published speed is listed.",
+    heroLead: "Elite Sound V1 streams: across 10 songs you hear the first bars after 10.7 s on average, and songs averaging 3 min 40 s are fully written in about 55 s, on a single M5 Max laptop. Below, ACE-Step 1.5 XL is measured on the same device with the same songs, Suno v6 is timed in its web app, and YuE2's published speed is listed.",
     timelineTitle: "From pressing generate to hearing sound",
     timelineSub: "Each lane is one way of running a model; time runs left to right. The dashed stretch is waiting, the coloured block is the time the song is playing while it is still being generated, the dot is when the whole song is written. Means over 10 songs; the thin line is one standard deviation.",
     tableTitle: "All numbers",
@@ -1271,7 +1271,7 @@ const TEXT = {
     colSystem: "System", colTotal: "Total", colFirst: "First audio", colRtf: "RTF", colSpeed: "Speed", colTok: "LM speed",
     colMem: "Peak memory", unitS: "s", unitTok: "tok/s", unitX: "× real time", unitGiB: "GiB",
     streaming: "streaming", whole: "whole song", pending: "pending", swaps: "out of memory, swapping",
-    groupFlash: "ACE Music V1 Flash", groupXl: "ACE-Step 1.5 XL turbo", groupYue: "YuE2",
+    groupFlash: "Elite Sound V1", groupXl: "ACE-Step 1.5 XL turbo", groupYue: "YuE2",
     tagFlash: "this project", tagXl: "previous generation, 8-step turbo",
     emptyTitle: "Measurements for this device are in progress",
     emptyBody: "The scripts are ready. Flash and ACE-Step 1.5 XL results with the same protocol will appear here.",
@@ -1287,7 +1287,7 @@ const TEXT = {
     colDevice: "Device", colTflops: "BF16 compute", colRatio: "vs 4090",
     qualityTitle: "Follows the description more closely than YuE2",
     qualitySub: "WildSongBench, 192 prompts, one song per prompt with its original seed, with and without the score. YuE2 is the official yue2-infer 0.1.5 with its default recipe and YuE2-Vae; neither uses classifier-free guidance. AllMusicCaps and Q3O judge whether the song follows the description, and Flash scores higher on both; YuE2 is higher on MuQ-MuLan; SongBench is about even.",
-    qMetric: "Metric", qFlash: "ACE Music V1 Flash", qYue: "YuE2", qWith: "with score", qWithout: "without", qHigher: "higher is better",
+    qMetric: "Metric", qFlash: "Elite Sound V1", qYue: "YuE2", qWith: "with score", qWithout: "without", qHigher: "higher is better",
     sunoTitle: "Suno v6, measured",
     sunoLaneMeta: "cloud · web app custom · streaming",
     sunoReqFirst: "Earliest playable per request", sunoReqDone: "Both songs done per request", sunoClips: "songs",

@@ -33,15 +33,15 @@
 
 ## 安装
 
-首次安装时，一行命令即可安装 `acemusic` 程序、Python 环境和适合你所用 GPU 的模型。安装路径下已有 CLI 时，脚本仅替换程序，不改动正在运行的服务、设置或模型：
+首次安装时，一行命令即可安装 `acemusic` 程序、Python 环境和适合你所用 GPU 的模型。安装路径下已有 CLI 时，脚本仅替换程序，不改动正在运行的服务、设置或模型。
 
-```sh
-curl -fsSL https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.sh | sh    # macOS (Apple silicon), Linux (x86-64)
-```
+本仓库的预编译版本面向 **Windows x64**：
 
 ```powershell
-irm https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.ps1 | iex         # Windows
+irm https://github.com/nachoweb3/elite-sound-v1/releases/latest/download/install.ps1 | iex
 ```
+
+详细步骤和分轨分离见 [WINDOWS.md](../../WINDOWS.md)。Linux 和 macOS 请从下方源码构建，或使用上游发布脚本。
 
 然后运行 `acemusic run "Warm jazz piano" -o piano.flac`。脚本位于 [install.sh](../../../../src/tools/install.sh) 和 [install.ps1](../../../../src/tools/install.ps1)；它们会用已发布的校验和验证下载文件，且不会修改 PATH 或 shell 启动文件。
 
@@ -50,8 +50,8 @@ irm https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/ins
 以下步骤面向从源码开发的开发者。
 
 ```sh
-git clone https://github.com/ACE-Music/ACE-Music-V1-Flash.git
-cd ACE-Music-V1-Flash
+git clone https://github.com/nachoweb3/elite-sound-v1.git
+cd elite-sound-v1
 ```
 
 接着安装适合你所用电脑的组件。使用 [uv](https://docs.astral.sh/uv/) 时：

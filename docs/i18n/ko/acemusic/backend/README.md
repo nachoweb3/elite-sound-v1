@@ -326,7 +326,7 @@ C++ DiT와 디코더는 대체 수단으로 제공하며 기본값으로 사용�
 
 ### 미리 빌드된 프로그램 설치
 
-설치한 ACE Music과 같은 릴리스에서 `acemusic-cpp-` 압축 파일과 해당 `.sha256` 파일을 선택합니다. 개발용 체크아웃에서는 main 브랜치의 최신 호환 아티팩트를 사용하거나 해당 브랜치에서 워크플로를 직접 실행한 뒤, 먼저 워크플로 아티팩트의 압축을 풉니다. 각 패키지에는 두 워커와 `llama-quantize`가 들어 있습니다. [릴리스](https://github.com/ACE-Music/ACE-Music-V1-Flash/releases) · [C++ 백엔드 패키지 빌드](https://github.com/ACE-Music/ACE-Music-V1-Flash/actions/workflows/cpp.yml)
+설치한 Elite Sound V1과 같은 릴리스에서 `acemusic-cpp-` 압축 파일과 해당 `.sha256` 파일을 선택합니다. 개발용 체크아웃에서는 main 브랜치의 최신 호환 아티팩트를 사용하거나 해당 브랜치에서 워크플로를 직접 실행한 뒤, 먼저 워크플로 아티팩트의 압축을 풉니다. 각 패키지에는 두 워커와 `llama-quantize`가 들어 있습니다. [릴리스](https://github.com/nachoweb3/elite-sound-v1/releases) · [C++ 백엔드 패키지 빌드](https://github.com/nachoweb3/elite-sound-v1/actions/workflows/cpp.yml)
 
 풀 리퀘스트에서는 모델이 필요 없는 검사를 실행하고 변경의 영향을 받는 빌드 대상 목록을 표시합니다. 자동 컴파일은 병합 후 main에서 실행합니다. CI는 워커 소스, 포함된 헤더, 고정된 llama.cpp 빌드, 대상별 컴파일러 설정을 이전 main 리비전과 비교합니다. Windows Vulkan SDK가 바뀌면 해당 패키지만 빌드 대상으로 잡습니다. 대상이 바뀌지 않았다면 캐시가 만료되어도 건너뜁니다. 릴리스와 수동 실행에서는 모든 패키지를 요청하고, 일치하는 바이너리가 없는 패키지를 빌드합니다.
 

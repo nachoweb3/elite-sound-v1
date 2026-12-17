@@ -2,7 +2,7 @@
 
 English · [简体中文](i18n/zh/docs/MUSA.md) · [日本語](i18n/ja/docs/MUSA.md) · [한국어](i18n/ko/docs/MUSA.md)
 
-MUSA is Moore Threads' compute platform. This page prepares a MUSA environment for ACE Music V1 Flash on Linux x86-64: PyTorch's MUSA build, vLLM's MUSA build, the MATE operator library and this package. It was checked on an MTT S5000 (80 GB) with MUSA SDK 5.2.0, CPython 3.12, PyTorch 2.13 and vLLM 0.32.
+MUSA is Moore Threads' compute platform. This page prepares a MUSA environment for Elite Sound V1 on Linux x86-64: PyTorch's MUSA build, vLLM's MUSA build, the MATE operator library and this package. It was checked on an MTT S5000 (80 GB) with MUSA SDK 5.2.0, CPython 3.12, PyTorch 2.13 and vLLM 0.32.
 
 Nothing here uses uv, and there is no lock file to follow: the MUSA wheels come from Moore Threads' own package index and are pinned to one Python version, so they are installed with pip into a virtual environment you own.
 

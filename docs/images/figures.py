@@ -355,7 +355,7 @@ def speed(theme):
 # "ours" rows we measured. YuE2 is the one we measured with the decoder it ships now; the paper's
 # own YuE2 number (6.732, earlier decoder) is in docs/RESULTS.md.
 QUALITY = (
-    ("ACE Music v1 Flash", "measured, Mac release", 6.582, "flash"),
+    ("Elite Sound V1", "measured, Mac release", 6.582, "flash"),
     ("YuE2", "measured, current decoder", 6.494, "ours"),
     ("LeVo 2", "paper", 6.325, "paper"),
     ("MM Music 3", "paper", 6.283, "paper"),
@@ -371,7 +371,7 @@ QUALITY = (
 # Q3O on the same benchmark: Qwen3-Omni's rating of how closely a song follows its description.
 # Same layout and sources as QUALITY.
 CONTROL = (
-    ("ACE Music v1 Flash", "measured, Mac release", 4.791, "flash"),
+    ("Elite Sound V1", "measured, Mac release", 4.791, "flash"),
     ("YuE2", "measured, current decoder", 4.682, "ours"),
     ("ACE-Step 1.5", "paper", 4.581, "paper"),
     ("MM Music 3", "paper", 4.436, "paper"),

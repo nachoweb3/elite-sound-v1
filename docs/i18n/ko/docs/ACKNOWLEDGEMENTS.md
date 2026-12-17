@@ -8,10 +8,11 @@
 
 ## 감사의 글
 
-ACE Music V1 Flash는 여러 선행 작업을 바탕으로 만들어졌습니다. 다음 프로젝트를 만든 분들께 감사드립니다.
+Elite Sound V1은 여러 선행 작업을 바탕으로 만들어졌습니다. 오픈 소스 ACE Music V1 Flash 프로젝트(Apache 2.0)를 기반으로 하며, 제작자와 다음 프로젝트를 만든 분들께 감사드립니다.
 
 | 프로젝트 | 이 모델에서 활용한 부분 |
 | --- | --- |
+| [ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) | Elite Sound V1의 기반이 되는 로컬 생성 엔진과 모델 파이프라인(Apache 2.0) |
 | [Towards Looped Models Done Right](https://arxiv.org/abs/2610.23036), [Part II](https://arxiv.org/abs/2610.06833) 및 [xLLM-Loop](https://github.com/ifm-ai/xllm-loop) | 루프형 트랜스포머: 진입 레이어, 여러 번 통과하며 매번 통과하기 전에 순환 쓰기 연산을 수행하는 공유 코어, 출구 레이어 |
 | [Qwen3.5](https://huggingface.co/Qwen/Qwen3.5-2B-Base) | 루프 구조를 통합한 2B 언어 모델 아키텍처 |
 | [DSpark](https://arxiv.org/abs/2607.05147) ([DeepSpec](https://github.com/deepseek-ai/DeepSpec)에 포함) | 여러 토큰을 한 번에 제안하는 드래프트 모델 |

@@ -1,8 +1,8 @@
-# Prompting ACE Music V1 Flash
+# Prompting Elite Sound V1
 
 A song is made from two pieces of text: a **description** (the caption) of how it should sound, and optional **lyrics** with section tags. This page explains what the model reads, how to write each part, and which settings take over when wording is not enough.
 
-The 200 built-in examples (`acemusic examples`, `acemusic/data/examples.json`) are the best reference: they cover 30 languages and 40 instrumentals, and they are the prompts of the ACE Music SongBench in [Results](RESULTS.md). Start from one that is close to what you want and change it.
+The 200 built-in examples (`acemusic examples`, `acemusic/data/examples.json`) are the best reference: they cover 30 languages and 40 instrumentals, and they are the prompts of SongBench in [Results](RESULTS.md). Start from one that is close to what you want and change it.
 
 ## What the model reads
 

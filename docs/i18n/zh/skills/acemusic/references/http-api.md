@@ -1,6 +1,6 @@
 <a id="ace-music-http-api"></a>
 
-# ACE Music HTTP API
+# Elite Sound V1 HTTP API
 
 [English](../../../../../../skills/acemusic/references/http-api.md) · 简体中文 · [日本語](../../../../ja/skills/acemusic/references/http-api.md) · [한국어](../../../../ko/skills/acemusic/references/http-api.md)
 

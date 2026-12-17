@@ -4,7 +4,7 @@
 
 [English](../../../desktop.md) · [简体中文](../../zh/docs/desktop.md) · [日本語](../../ja/docs/desktop.md) · 한국어
 
-ACE Music은 데스크톱 클라이언트, CLI, 서비스, 추론 코드를 하나의 저장소에서 관리합니다. Tauri 2 클라이언트는 로컬 Rust 서비스가 제공하는 기존 웹 페이지를 엽니다. 웹 페이지, HTTP API, 대기열, 곡 상태, 모델 파라미터는 브라우저 및 CLI 사용자와 공유합니다.
+Elite Sound V1은 데스크톱 클라이언트, CLI, 서비스, 추론 코드를 하나의 저장소에서 관리합니다. Tauri 2 클라이언트는 로컬 Rust 서비스가 제공하는 기존 웹 페이지를 엽니다. 웹 페이지, HTTP API, 대기열, 곡 상태, 모델 파라미터는 브라우저 및 CLI 사용자와 공유합니다.
 
 이 페이지에서는 설치, Python 환경, 클라이언트 빌드를 설명합니다. 앱 사용법은 [앱 가이드](APP.md)를 참고합니다.
 
@@ -77,7 +77,7 @@ GUI와 CLI는 하나의 서비스를 공유하며, 기본 포트는 23765입니�
 
 - 창을 닫으면 이 클라이언트가 시작한 서비스를 중지하고 모델이 사용하던 메모리를 해제합니다. 클라이언트가 연결할 때 이미 실행 중이던 서비스(예: CLI에서 시작한 서비스)는 계속 실행됩니다. 서비스를 중지할 수 없으면 안내 메시지가 표시되고 서비스는 계속 실행됩니다.
 - **닫을 때 트레이로 최소화**를 켜면 창을 닫아도 창만 숨겨지고 클라이언트와 서비스는 계속 실행됩니다. 이 옵션은 음악 페이지의 설정에 있으며 데스크톱에서만 표시됩니다. `settings.json`의 `close_to_tray`에 저장됩니다.
-- 트레이 아이콘은 항상 표시됩니다. 아이콘을 클릭하면 창이 열립니다. 메뉴에는 **ACE Music 열기**, **종료**(트레이 옵션을 끈 상태에서 창을 닫는 것과 동일하게 동작), **종료 (서비스 계속 실행)**, **서비스 중지 후 종료**가 있습니다.
+- 트레이 아이콘은 항상 표시됩니다. 아이콘을 클릭하면 창이 열립니다. 메뉴에는 **Elite Sound V1 열기**, **종료**(트레이 옵션을 끈 상태에서 창을 닫는 것과 동일하게 동작), **종료 (서비스 계속 실행)**, **서비스 중지 후 종료**가 있습니다.
 - **클라이언트 닫기 (서비스 계속 실행)**는 앱을 닫습니다. 별도 프로세스로 실행 중인 서비스는 CLI나 브라우저에서 계속 사용할 수 있습니다.
 - **서비스 중지 후 종료**는 기존의 정상 종료 명령을 호출합니다. 종료에 실패하면 클라이언트가 열린 상태로 오류를 보여줍니다.
 - **서비스에 다시 연결**은 설정 화면으로 돌아가 서비스에 연결하거나 다시 시작합니다.
@@ -112,8 +112,9 @@ sed -i '' 's#https://github.com/local/test/releases/download/v0.2.0/#http://127.
 (cd /tmp/update && for f in *.app.tar.gz; do mv "$f" "${f// /.}"; done; python3 -m http.server 8765) &
 # The older client, as a debug .app bundle (built before raising the version):
 #   python src/tools/build_desktop.py --debug --bundles app
+# <app>은 src/desktop/src-tauri/tauri.conf.json의 productName에 해당하는 번들 이름입니다
 ACEMUSIC_UPDATE_URL=http://127.0.0.1:8765/latest.json \
-  "src/desktop/src-tauri/target/debug/bundle/macos/ACE Music.app/Contents/MacOS/acemusic-desktop"
+  "src/desktop/src-tauri/target/debug/bundle/macos/<app>.app/Contents/MacOS/acemusic-desktop"
 ```
 
 디버그 빌드는 `http://` 매니페스트를 받아들입니다. 릴리스 빌드는 HTTPS가 필요합니다.

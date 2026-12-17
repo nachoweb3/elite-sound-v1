@@ -35,13 +35,13 @@ Moore Threads の GPU には自動構成も `acemusic setup` の経路もあり�
 
 初回は次の 1 行で、`acemusic` プログラム、Python 環境、GPU に合ったモデルをインストールできます。インストール先に CLI がすでにある場合はプログラムだけを置き換え、実行中のサービス、設定、モデルには手を加えません。
 
-```sh
-curl -fsSL https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.sh | sh    # macOS (Apple silicon), Linux (x86-64)
-```
+このリポジトリのビルド済みリリースは **Windows x64** 向けです:
 
 ```powershell
-irm https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.ps1 | iex         # Windows
+irm https://github.com/nachoweb3/elite-sound-v1/releases/latest/download/install.ps1 | iex
 ```
+
+手順の詳細とステム分離については [WINDOWS.md](../../WINDOWS.md) を参照してください。Linux と macOS は下のソースからのビルド、または上流のリリーススクリプトを使用してください。
 
 続いて `acemusic run "Warm jazz piano" -o piano.flac` を実行します。スクリプトの実体は [install.sh](../../../../src/tools/install.sh) と [install.ps1](../../../../src/tools/install.ps1) です。ダウンロードしたファイルを公開済みのチェックサムと照合し、PATH やシェルの起動ファイルは変更しません。
 
@@ -50,8 +50,8 @@ irm https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/ins
 以下は、ソースから開発する場合の手順です。
 
 ```sh
-git clone https://github.com/ACE-Music/ACE-Music-V1-Flash.git
-cd ACE-Music-V1-Flash
+git clone https://github.com/nachoweb3/elite-sound-v1.git
+cd elite-sound-v1
 ```
 
 次に、マシンに合った構成をインストールします。[uv](https://docs.astral.sh/uv/) を使う場合は、次のコマンドを実行してください。

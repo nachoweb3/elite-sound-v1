@@ -1,6 +1,6 @@
 <a id="how-ace-music-v1-flash-works"></a>
 
-# ACE Music V1 Flash 的工作原理
+# Elite Sound V1 的工作原理
 
 [English](../../../HOW_IT_WORKS.md) · 简体中文 · [日本語](../../ja/docs/HOW_IT_WORKS.md) · [한국어](../../ko/docs/HOW_IT_WORKS.md)
 

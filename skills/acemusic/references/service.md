@@ -63,7 +63,7 @@ These paths must contain weights compatible with this project's looped language 
 | `--draft-text N`, `--draft-music N` | Proposals per round from the draft model, for text (plan and score) and music tokens | 0 to 8; 0 disables proposals for that stage. With both values at 0, MLX and C++ skip loading the draft model. The defaults are the backend's own; measure yours |
 | `--staged` | Finish and unload the LM before loading audio models | Reduces simultaneous model memory; audio starts after all tokens, and concurrency is disabled |
 
-C++ loads inference weights from `MODELS/gguf/`. Its `--target`, `--dit` and `--decoder` overrides do not replace those GGUF paths; original directories also supply tokenizer/configuration metadata. For build instructions, measured results and platform coverage, see the repository's [backend guide](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/acemusic/backend/README.md). Do not treat a supported argument as evidence that a device has been tested.
+C++ loads inference weights from `MODELS/gguf/`. Its `--target`, `--dit` and `--decoder` overrides do not replace those GGUF paths; original directories also supply tokenizer/configuration metadata. For build instructions, measured results and platform coverage, see the repository's [backend guide](https://github.com/nachoweb3/elite-sound-v1/blob/main/acemusic/backend/README.md). Do not treat a supported argument as evidence that a device has been tested.
 
 Advanced options include `--ar-python`, `--audio-python`, `--lm-device`, `--kv-cache-memory-bytes` and `--gpu-memory-utilization`. `acemusic service start --help` and the generated [command reference](cli.md#service-start) show all options. `ACEMUSIC_PYTHON` selects the model executor interpreter; `--ar-python` and `--audio-python` select its model-worker interpreters.
 
@@ -81,7 +81,7 @@ acemusic download --models /path/to/models --source modelscope --precision int4
 | --- | --- |
 | Folders | With an NVIDIA GPU: the language model at the precision of the launch configuration (`lm`, `lm-int8` or `lm-int4`; a precision the repository does not hold is replaced as the service replaces it), `dit` and `decoder`. On Apple silicon: the language model MLX quantized ahead of time, `lm-mlx-4bit` (`lm-mlx-8bit` with `--precision int8`; `lm` with `--precision bf16`, or when the repository holds no such folder), then `drafter`, `dit` and `decoder`. On an AMD GPU: `lm`, `dit` and `decoder` — the ROCm vLLM build reads `lm` on Linux, and the captured-graph runtime packs it to 4 bits itself on Windows. `--precision` asks for another language model. |
 | Hub | `--source huggingface`, `modelscope`, or `auto` (the default): Hugging Face when it answers within five seconds, else ModelScope. `HF_ENDPOINT` and `MODELSCOPE_DOMAIN` name mirrors. |
-| Repository | `ACE-Music/ACE-Music-V1-Flash` on Hugging Face and `ACEMusic/ACE-Music-V1-Flash` on ModelScope; `ACEMUSIC_MODEL_REPOSITORY` names another. |
+| Repository | Upstream weights: `ACE-Music/ACE-Music-V1-Flash` on Hugging Face and `ACEMusic/ACE-Music-V1-Flash` on ModelScope; `ACEMUSIC_MODEL_REPOSITORY` names another. |
 | Token | `HF_TOKEN`, or the token a Hugging Face login saved; `MODELSCOPE_API_TOKEN`. A private repository refuses a request without one. |
 | Folder | `--models`, else the saved models folder, else `$XDG_DATA_HOME/acemusic/models` (default `~/.local/share/acemusic/models`). |
 

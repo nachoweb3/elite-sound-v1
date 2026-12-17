@@ -9,7 +9,7 @@
 | 対象 | 入手先・実行方法 |
 | --- | --- |
 | WildSongBench：プロンプト、実際に使用した入力、乱数シード、および SongBench、PER、MuLan、AllMusicCaps、Q3O の評価ツール | [m-a-p/WildSongBench](https://huggingface.co/datasets/m-a-p/WildSongBench) の[再現手順](https://huggingface.co/datasets/m-a-p/WildSongBench#reproduce-standard-yue2)セクション |
-| ACE Music の SongBench 用プロンプト | `acemusic examples --json`、同梱の [`acemusic/data/examples.json`](../../../../acemusic/data/examples.json) に収録された 200 件の例 |
+| SongBench 用プロンプト | `acemusic examples --json`、同梱の [`acemusic/data/examples.json`](../../../../acemusic/data/examples.json) に収録された 200 件の例 |
 | SongEval | [ASLP-lab/SongEval](https://github.com/ASLP-lab/SongEval) |
 | AudioBox Aesthetics (PQ) | [facebookresearch/audiobox-aesthetics](https://github.com/facebookresearch/audiobox-aesthetics) |
 | 使用するマシンでの速度 | `acemusic profile`、[マシンのベンチマーク](PROFILE.md)を参照してください |

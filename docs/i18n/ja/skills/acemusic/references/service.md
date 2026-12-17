@@ -70,7 +70,7 @@ acemusic service start \
 | `--draft-text N`、`--draft-music N` | テキスト（計画と楽譜）と音楽トークンについて、ドラフトモデルが 1 ラウンドに提案する数を指定します | 範囲は 0 から 8 で、0 はそのステージの提案を無効にします。両方を 0 にすると、MLX と C++ はドラフトモデルを読み込みません。デフォルトはバックエンドごとに異なります。使用する環境で測定してください |
 | `--staged` | LM の処理を完了してアンロードしてから、オーディオモデルを読み込みます | 同時に読み込むモデルのメモリ使用量を減らします。すべてのトークンができてからオーディオの生成が始まり、同時生成は無効になります |
 
-C++ は推論用の重みを `MODELS/gguf/` から読み込みます。`--target`、`--dit`、`--decoder` による指定は、これらの GGUF パスを置き換えません。元のディレクトリからもトークナイザーや設定のメタデータを読み込みます。ビルド手順、実測結果、対応プラットフォームについては、リポジトリの[バックエンドガイド](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/acemusic/backend/README.md)を参照してください。引数がサポートされていても、そのデバイスで動作確認済みとは限りません。
+C++ は推論用の重みを `MODELS/gguf/` から読み込みます。`--target`、`--dit`、`--decoder` による指定は、これらの GGUF パスを置き換えません。元のディレクトリからもトークナイザーや設定のメタデータを読み込みます。ビルド手順、実測結果、対応プラットフォームについては、リポジトリの[バックエンドガイド](https://github.com/nachoweb3/elite-sound-v1/blob/main/acemusic/backend/README.md)を参照してください。引数がサポートされていても、そのデバイスで動作確認済みとは限りません。
 
 高度なオプションには、`--ar-python`、`--audio-python`、`--lm-device`、`--kv-cache-memory-bytes`、`--gpu-memory-utilization` があります。すべてのオプションは `acemusic service start --help` と自動生成された[コマンドリファレンス](cli.md#service-start)で確認できます。`ACEMUSIC_PYTHON` はモデル実行プロセスのインタープリターを、`--ar-python` と `--audio-python` はそのモデルワーカーのインタープリターを選択します。
 
@@ -90,7 +90,7 @@ acemusic download --models /path/to/models --source modelscope --precision int4
 | --- | --- |
 | 取得するフォルダー | NVIDIA GPU では、起動構成の精度に合う言語モデル（`lm`、`lm-int8`、`lm-int4`。リポジトリにない精度は、サービスと同じ規則で代替します）、`dit`、`decoder` を取得します。Apple silicon では `lm`、`drafter`、`dit`、`decoder` です。AMD GPU では `lm`、`dit`、`decoder` です。Linux の ROCm 版 vLLM は `lm` を読み込み、Windows のキャプチャしたグラフを使うランタイムは自ら 4 ビットにパックします。別の言語モデルを指定するには `--precision` を使います |
 | ハブ | `--source huggingface`、`modelscope`、`auto`（デフォルト）で指定します。自動選択では、Hugging Face が 5 秒以内に応答すればそちらを使い、応答しなければ ModelScope を使います。ミラーは `HF_ENDPOINT` と `MODELSCOPE_DOMAIN` で指定します |
-| リポジトリ | Hugging Face では `ACE-Music/ACE-Music-V1-Flash`、ModelScope では `ACEMusic/ACE-Music-V1-Flash` です。別のリポジトリは `ACEMUSIC_MODEL_REPOSITORY` で指定します |
+| リポジトリ | 上流の重み: Hugging Face では `ACE-Music/ACE-Music-V1-Flash`、ModelScope では `ACEMusic/ACE-Music-V1-Flash` です。別のリポジトリは `ACEMUSIC_MODEL_REPOSITORY` で指定します |
 | トークン | `HF_TOKEN` または Hugging Face へのログイン時に保存したトークンと、`MODELSCOPE_API_TOKEN` を使います。非公開リポジトリへのリクエストは、トークンがなければ拒否されます |
 | 保存先フォルダー | `--models`、保存済みのモデルフォルダー、`$XDG_DATA_HOME/acemusic/models`（デフォルトは `~/.local/share/acemusic/models`）の順に優先します |
 

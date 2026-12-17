@@ -12,7 +12,7 @@
 <p align="center"><sub>모든 진입점은 Rust 서비스와 통신하며, Rust 서비스는 Python 실행기 하나와 그에 속한 모델 워커 두 개를 구동합니다.</sub></p>
 
 ```sh
-git clone https://github.com/ACE-Music/ACE-Music-V1-Flash.git && cd ACE-Music-V1-Flash
+git clone https://github.com/nachoweb3/elite-sound-v1.git && cd elite-sound-v1
 uv sync --extra mlx                        # Apple silicon; other machines: docs/INSTALL.md
 cargo build --release --locked             # the acemusic program, Rust 1.89 or later
 cargo test --locked && uv run --locked --with pytest python -m pytest -q

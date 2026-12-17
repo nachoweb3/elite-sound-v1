@@ -1,12 +1,12 @@
 ---
 name: acemusic
-description: Generates full songs (48 kHz stereo, up to 10 minutes) on the local machine with ACE Music V1 Flash, from a text description and optional lyrics, through the `acemusic` command line. Also covers an existing song (keeps its melody and chords, changes style and voice), regenerates a song from a point, and manages the local song library (upload, list, show, export, edit). Use when the user asks to make, compose, generate or cover a song or instrumental, or to manage ACE Music songs. Not for editing existing audio files (mixing, trimming, effects), speech or text to speech.
+description: Generates full songs (48 kHz stereo, up to 10 minutes) on the local machine with Elite Sound V1, from a text description and optional lyrics, through the `acemusic` command line. Also covers an existing song (keeps its melody and chords, changes style and voice), regenerates a song from a point, and manages the local song library (upload, list, show, export, edit). Use when the user asks to make, compose, generate or cover a song or instrumental, or to manage Elite Sound V1 songs. Not for editing existing audio files (mixing, trimming, effects), speech or text to speech.
 metadata:
   version: "0.2.2"
-  repository: https://github.com/ACE-Music/ACE-Music-V1-Flash
+  repository: https://github.com/nachoweb3/elite-sound-v1
 ---
 
-# ACE Music: make songs with the `acemusic` command
+# Elite Sound V1: make songs with the `acemusic` command
 
 `acemusic` is a client of a local service that keeps the music models loaded, as `ollama` is. `service start` explicitly starts in the background and waits for ready models. `run` and `resume` can start the local service automatically; `ps`, `pause`, `stop` and `service stop` never start it. Built-in examples work offline. The first start loads the models (tens of seconds to minutes). Results go to standard output, progress to standard error, and `--json` prints one JSON result. Operational failures exit with 1 and print `Error: …` on standard error; argument errors exit with 2.
 
@@ -80,7 +80,7 @@ For scripted output, use an explicit audio path with `--json`; do not mix binary
 
 ## When something fails
 
-- `Error: could not reach the ACE Music service`: `ACEMUSIC_HOST` points at another machine that is not running `acemusic serve`.
+- `Error: could not reach the Elite Sound V1 service`: `ACEMUSIC_HOST` points at another machine that is not running `acemusic serve`.
 - `The service could not load its models`: read `~/.config/acemusic/service.log`; usually a missing `models/` folder or not enough memory.
 - `A cover needs SheetSage2`: follow the printed steps; the user installs it.
 - A song paused by someone else ends `run` with exit code 1 and a `resume` hint. A stopped song ends it with an `export` hint for the partial audio.

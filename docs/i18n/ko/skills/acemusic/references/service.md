@@ -70,7 +70,7 @@ acemusic service start \
 | `--draft-text N`, `--draft-music N` | 텍스트(계획과 악보) 및 음악 토큰에 대해 드래프트 모델이 한 라운드에 제안하는 토큰 수 | 0부터 8까지 지정. 0이면 해당 단계의 제안을 비활성화. 둘 다 0이면 MLX와 C++는 드래프트 모델을 로드하지 않음. 기본값은 백엔드마다 다르므로 사용하는 환경에서 측정해야 함 |
 | `--staged` | LM 실행을 마치고 메모리에서 내린 뒤 오디오 모델을 로드 | 여러 모델이 동시에 사용하는 메모리를 줄임. 모든 토큰 생성이 끝난 뒤 오디오 처리를 시작하며, 동시 처리는 비활성화됨 |
 
-C++는 `MODELS/gguf/`에서 추론 가중치를 로드합니다. `--target`, `--dit`, `--decoder`로 경로를 재지정해도 이 GGUF 경로는 바뀌지 않습니다. 원본 디렉터리는 토크나이저와 설정 메타데이터도 제공합니다. 빌드 방법, 측정 결과, 플랫폼 지원 범위는 저장소의 [백엔드 가이드](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/acemusic/backend/README.md)를 참조합니다. 인수를 지원한다는 사실만으로 해당 장치에서 테스트되었다고 판단해서는 안 됩니다.
+C++는 `MODELS/gguf/`에서 추론 가중치를 로드합니다. `--target`, `--dit`, `--decoder`로 경로를 재지정해도 이 GGUF 경로는 바뀌지 않습니다. 원본 디렉터리는 토크나이저와 설정 메타데이터도 제공합니다. 빌드 방법, 측정 결과, 플랫폼 지원 범위는 저장소의 [백엔드 가이드](https://github.com/nachoweb3/elite-sound-v1/blob/main/acemusic/backend/README.md)를 참조합니다. 인수를 지원한다는 사실만으로 해당 장치에서 테스트되었다고 판단해서는 안 됩니다.
 
 고급 옵션에는 `--ar-python`, `--audio-python`, `--lm-device`, `--kv-cache-memory-bytes`, `--gpu-memory-utilization`이 있습니다. 전체 옵션은 `acemusic service start --help`와 자동 생성된 [명령 참조](cli.md#service-start)에서 확인할 수 있습니다. `ACEMUSIC_PYTHON`은 모델 실행기의 인터프리터를 선택합니다. `--ar-python`과 `--audio-python`은 그 안에서 모델을 실행하는 워커의 인터프리터를 선택합니다.
 
@@ -90,7 +90,7 @@ acemusic download --models /path/to/models --source modelscope --precision int4
 | --- | --- |
 | 다운로드할 폴더 | NVIDIA GPU: 실행 구성의 정밀도에 맞는 언어 모델(`lm`, `lm-int8`, `lm-int4`. 저장소에 해당 정밀도가 없으면 서비스와 같은 방식으로 대체), `dit`, `decoder`. Apple silicon: `lm`, `drafter`, `dit`, `decoder`. AMD GPU: `lm`, `dit`, `decoder`. Linux의 ROCm vLLM 빌드는 `lm`을 읽으며, Windows의 캡처된 그래프 기반 런타임은 이를 직접 4비트로 패킹. `--precision`으로 다른 언어 모델을 요청할 수 있음 |
 | 허브 | `--source huggingface`, `modelscope`, `auto`(기본값). 기본값에서는 Hugging Face가 5초 안에 응답하면 Hugging Face를, 그렇지 않으면 ModelScope를 사용. `HF_ENDPOINT`와 `MODELSCOPE_DOMAIN`으로 미러 지정 |
-| 저장소 | Hugging Face는 `ACE-Music/ACE-Music-V1-Flash`, ModelScope는 `ACEMusic/ACE-Music-V1-Flash` 사용. `ACEMUSIC_MODEL_REPOSITORY`로 다른 저장소 지정 |
+| 저장소 | 업스트림 가중치: Hugging Face는 `ACE-Music/ACE-Music-V1-Flash`, ModelScope는 `ACEMusic/ACE-Music-V1-Flash` 사용. `ACEMUSIC_MODEL_REPOSITORY`로 다른 저장소 지정 |
 | 토큰 | `HF_TOKEN` 또는 Hugging Face 로그인 시 저장된 토큰, `MODELSCOPE_API_TOKEN`. 비공개 저장소는 토큰 없는 요청을 거부 |
 | 저장 폴더 | `--models`, 저장된 모델 폴더, `$XDG_DATA_HOME/acemusic/models` 순으로 선택(기본값 `~/.local/share/acemusic/models`) |
 

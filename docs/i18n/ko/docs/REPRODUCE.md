@@ -9,7 +9,7 @@
 | 항목 | 위치 |
 | --- | --- |
 | WildSongBench: 프롬프트, 정확한 입력값, 시드 및 SongBench, PER, MuLan, AllMusicCaps, Q3O 평가 도구 | [m-a-p/WildSongBench](https://huggingface.co/datasets/m-a-p/WildSongBench)의 [재현](https://huggingface.co/datasets/m-a-p/WildSongBench#reproduce-standard-yue2) 섹션 |
-| ACE Music SongBench 프롬프트 | `acemusic examples --json`, [`acemusic/data/examples.json`](../../../../acemusic/data/examples.json)에 포함된 예시 200개 |
+| SongBench 프롬프트 | `acemusic examples --json`, [`acemusic/data/examples.json`](../../../../acemusic/data/examples.json)에 포함된 예시 200개 |
 | SongEval | [ASLP-lab/SongEval](https://github.com/ASLP-lab/SongEval) |
 | AudioBox Aesthetics (PQ) | [facebookresearch/audiobox-aesthetics](https://github.com/facebookresearch/audiobox-aesthetics) |
 | 사용 중인 컴퓨터의 속도 | `acemusic profile`, [컴퓨터 성능 측정](PROFILE.md) 참조 |

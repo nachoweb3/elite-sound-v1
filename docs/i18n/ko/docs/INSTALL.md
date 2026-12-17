@@ -35,13 +35,13 @@ Moore Threads GPU에는 자동 구성이 없고 `acemusic setup` 경로도 없�
 
 처음에는 한 줄 명령으로 `acemusic` 프로그램, Python 환경, GPU에 맞는 모델을 설치합니다. 설치 경로에 CLI가 이미 있으면 프로그램만 교체하며 실행 중인 서비스, 설정, 모델은 변경하지 않습니다.
 
-```sh
-curl -fsSL https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.sh | sh    # macOS (Apple silicon), Linux (x86-64)
-```
+이 저장소의 빌드된 릴리스는 **Windows x64**용입니다:
 
 ```powershell
-irm https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.ps1 | iex         # Windows
+irm https://github.com/nachoweb3/elite-sound-v1/releases/latest/download/install.ps1 | iex
 ```
+
+자세한 단계와 스템 분리는 [WINDOWS.md](../../WINDOWS.md)를 참고하세요. Linux와 macOS는 아래 소스 빌드 또는 업스트림 릴리스 스크립트를 사용하세요.
 
 설치 후 `acemusic run "Warm jazz piano" -o piano.flac`을 실행합니다. 설치 스크립트는 [install.sh](../../../../src/tools/install.sh)와 [install.ps1](../../../../src/tools/install.ps1)입니다. 다운로드한 파일을 공개된 체크섬과 대조하며, PATH와 셸 시작 파일은 변경하지 않습니다.
 
@@ -50,8 +50,8 @@ irm https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/ins
 아래 단계는 소스 코드로 작업하는 개발자를 위한 안내입니다.
 
 ```sh
-git clone https://github.com/ACE-Music/ACE-Music-V1-Flash.git
-cd ACE-Music-V1-Flash
+git clone https://github.com/nachoweb3/elite-sound-v1.git
+cd elite-sound-v1
 ```
 
 그다음 컴퓨터에 맞는 구성 요소를 설치합니다. [uv](https://docs.astral.sh/uv/)를 사용할 경우 다음 명령을 실행합니다.

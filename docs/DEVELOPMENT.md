@@ -10,7 +10,7 @@ English · [简体中文](i18n/zh/docs/DEVELOPMENT.md) · [日本語](i18n/ja/do
 <p align="center"><sub>Every entry point talks to the Rust service, which drives one Python executor and its two model workers.</sub></p>
 
 ```sh
-git clone https://github.com/ACE-Music/ACE-Music-V1-Flash.git && cd ACE-Music-V1-Flash
+git clone https://github.com/nachoweb3/elite-sound-v1.git && cd elite-sound-v1
 uv sync --extra mlx                        # Apple silicon; other machines: docs/INSTALL.md
 cargo build --release --locked             # the acemusic program, Rust 1.89 or later
 cargo test --locked && uv run --locked --with pytest python -m pytest -q

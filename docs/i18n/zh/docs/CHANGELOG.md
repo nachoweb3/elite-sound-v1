@@ -4,15 +4,16 @@
 
 [English](../../../CHANGELOG.md) · 简体中文 · [日本語](../../ja/docs/CHANGELOG.md) · [한국어](../../ko/docs/CHANGELOG.md)
 
-ACE Music V1 Flash 的主要变更。版本号遵循[语义化版本](https://semver.org)规范。
+Elite Sound V1 的主要变更。版本号遵循[语义化版本](https://semver.org)规范。
 
 <a id="unreleased"></a>
 
 ## 0.2.2
 
+- Elite Sound V1：本地 AI 分轨分离（Demucs 4.1.0）、Windows x64 发布版安装程序、西班牙语文档。
 - Cover 可以只升降人声八度，保持伴奏原调，也可以给整份乐谱移调。Apple 芯片上，SheetSage2 在长歌转谱过程中会定期释放闲置的 Metal 缓冲区。
 - 桌面端先选择保存位置，再开始编码。取消保存不会触发导出。修复 Windows 桌面端导出 JSON 参数时提示 HTTP 地址无效的问题。窄窗口下的曲库也会显示删除按钮。
-- 覆盖升级命令行时保留模型与设置。启动前会检查同目录的 Python 是否安装了 ACE Music。
+- 覆盖升级命令行时保留模型与设置。启动前会检查同目录的 Python 是否安装了 Elite Sound V1。
 - 下载时沿用已保存的模型和目录，复用兼容的本地 MLX 权重并列出缺失文件。关闭自动调优后，手动指定的 MLX 精度仍然生效。
 - Windows 上的 Flash 会在预热前检查 vLLM 缓存路径。仅当长路径改名失败、短路径成功时，才会跳过 vLLM AOT，保留常规编译。
 - 桌面端可以选择自动下载更新，默认关闭。选择保持服务运行并退出时，会暂缓安装。

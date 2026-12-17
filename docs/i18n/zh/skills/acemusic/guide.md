@@ -1,14 +1,14 @@
 ---
 name: acemusic
-description: 通过 `acemusic` 命令行，根据文字描述和可选的歌词，使用 ACE Music V1 Flash 在本地生成完整歌曲（48 kHz 立体声，最长 10 分钟）。也可翻唱现有歌曲（保留旋律与和弦，改变风格与人声）、从指定位置重新生成歌曲，以及管理本地曲库（上传、列出、查看、导出、编辑）。当用户要求制作、创作、生成或翻唱歌曲或纯音乐，或管理 ACE Music 歌曲时使用。不适用于编辑现有音频文件（混音、裁剪、效果处理）、语音或文本转语音。
+description: 通过 `acemusic` 命令行，根据文字描述和可选的歌词，使用 Elite Sound V1 在本地生成完整歌曲（48 kHz 立体声，最长 10 分钟）。也可翻唱现有歌曲（保留旋律与和弦，改变风格与人声）、从指定位置重新生成歌曲，以及管理本地曲库（上传、列出、查看、导出、编辑）。当用户要求制作、创作、生成或翻唱歌曲或纯音乐，或管理 Elite Sound V1 歌曲时使用。不适用于编辑现有音频文件（混音、裁剪、效果处理）、语音或文本转语音。
 metadata:
   version: "0.2.2"
-  repository: https://github.com/ACE-Music/ACE-Music-V1-Flash
+  repository: https://github.com/nachoweb3/elite-sound-v1
 ---
 
-<a id="ace-music-make-songs-with-the-acemusic-command"></a>
+<a id="elite-sound-v1-make-songs-with-the-acemusic-command"></a>
 
-# ACE Music：使用 `acemusic` 命令创作歌曲
+# Elite Sound V1：使用 `acemusic` 命令创作歌曲
 
 [English](../../../../../skills/acemusic/SKILL.md) · 简体中文 · [日本語](../../../ja/skills/acemusic/guide.md) · [한국어](../../../ko/skills/acemusic/guide.md)
 
@@ -93,7 +93,7 @@ acemusic run "jazz trio, upright bass, brushed drums, smoky male vocal" --cover 
 
 ## 出错时
 
-- `Error: could not reach the ACE Music service`：`ACEMUSIC_HOST` 指向了另一台未运行 `acemusic serve` 的机器。
+- `Error: could not reach the Elite Sound V1 service`：`ACEMUSIC_HOST` 指向了另一台未运行 `acemusic serve` 的机器。
 - `The service could not load its models`：查看 `~/.config/acemusic/service.log`；通常是缺少 `models/` 文件夹或内存不足。
 - `A cover needs SheetSage2`：按输出的步骤操作，由用户安装。
 - 如果歌曲被其他人暂停，`run` 会以退出码 1 结束，并提示使用 `resume`。如果歌曲被停止，则会提示使用 `export` 导出已生成的音频部分。

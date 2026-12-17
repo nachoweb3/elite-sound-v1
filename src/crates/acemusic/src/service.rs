@@ -95,7 +95,7 @@ impl Service {
                 .build()
                 .send_json(body.unwrap_or(&Value::Null))
         }
-        .with_context(|| format!("could not reach the ACE Music service at {}", self.host))?;
+        .with_context(|| format!("could not reach the Elite Sound V1 service at {}", self.host))?;
         self.check(response, method, path)
     }
 
@@ -153,7 +153,7 @@ impl Service {
             // Something answers, but not as this service does: say whose port it is
             // instead of repeating that program's reply.
             Err(_) if self.explicit && !acemusic::address::is_acemusic(&self.host) => bail!(
-                "{} is answered by another program, not by an ACE Music service. \
+                "{} is answered by another program, not by an Elite Sound V1 service. \
                  Choose a free port with --port or ACEMUSIC_HOST, or leave both unset and one is found.",
                 self.host
             ),
@@ -309,7 +309,7 @@ impl Service {
                 Some("localhost" | "127.0.0.1" | "[::1]" | "::1")
             ) {
                 bail!(
-                    "No ACE Music service answers at {}. Start it there with `acemusic serve`.",
+                    "No Elite Sound V1 service answers at {}. Start it there with `acemusic serve`.",
                     self.host
                 );
             }
@@ -322,7 +322,7 @@ impl Service {
                 profile,
             )?);
             if !quiet {
-                eprintln!("Starting ACE Music in the background…");
+                eprintln!("Starting Elite Sound V1 in the background…");
             }
         }
         let started = Instant::now();

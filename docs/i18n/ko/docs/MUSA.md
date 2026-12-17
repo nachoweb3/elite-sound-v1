@@ -2,7 +2,7 @@
 
 [English](../../../MUSA.md) · [简体中文](../../zh/docs/MUSA.md) · [日本語](../../ja/docs/MUSA.md) · 한국어
 
-MUSA는 Moore Threads의 연산 플랫폼입니다. 이 문서는 Linux x86-64에서 ACE Music V1 Flash용 MUSA 환경을 준비합니다. PyTorch의 MUSA 빌드, vLLM의 MUSA 빌드, MATE 연산 라이브러리와 이 패키지를 설치합니다. 검증 환경은 MTT S5000(80 GB), MUSA SDK 5.2.0, CPython 3.12, PyTorch 2.13, vLLM 0.32입니다.
+MUSA는 Moore Threads의 연산 플랫폼입니다. 이 문서는 Linux x86-64에서 Elite Sound V1용 MUSA 환경을 준비합니다. PyTorch의 MUSA 빌드, vLLM의 MUSA 빌드, MATE 연산 라이브러리와 이 패키지를 설치합니다. 검증 환경은 MTT S5000(80 GB), MUSA SDK 5.2.0, CPython 3.12, PyTorch 2.13, vLLM 0.32입니다.
 
 여기서는 uv를 사용하지 않으며 따라야 할 잠금 파일도 없습니다. MUSA wheel은 Moore Threads 자체 패키지 인덱스에서 배포되고 하나의 Python 버전에 고정되어 있으므로, 직접 만든 가상 환경에 pip로 설치합니다.
 

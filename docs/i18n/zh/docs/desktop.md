@@ -4,7 +4,7 @@
 
 [English](../../../desktop.md) · 简体中文 · [日本語](../../ja/docs/desktop.md) · [한국어](../../ko/docs/desktop.md)
 
-ACE Music 的桌面客户端、CLI、服务和推理代码都在同一个仓库中。Tauri 2 客户端打开本地 Rust 服务提供的现有网页。桌面端、浏览器和 CLI 共用网页、HTTP API、队列、歌曲状态和模型参数。
+Elite Sound V1 的桌面客户端、CLI、服务和推理代码都在同一个仓库中。Tauri 2 客户端打开本地 Rust 服务提供的现有网页。桌面端、浏览器和 CLI 共用网页、HTTP API、队列、歌曲状态和模型参数。
 
 本页介绍安装、Python 环境和客户端构建。应用的使用方法见[应用指南](APP.md)。
 
@@ -77,7 +77,7 @@ GUI 和 CLI 共用一个服务，默认端口为 23765。如果该端口被其�
 
 - 关闭窗口时，如果服务由当前客户端启动，客户端会停止服务并释放模型占用的内存；如果客户端连接时服务就已在运行（例如由 CLI 启动），则会保留该服务。如果无法停止服务，会显示提示，服务继续运行。
 - 启用**关闭时最小化到托盘**后，关闭窗口只会隐藏窗口，客户端和服务继续运行。该选项位于音乐页面的设置中，仅桌面端显示，并以 `close_to_tray` 保存在 `settings.json` 中。
-- 托盘图标始终显示。点击图标可显示窗口；菜单包含**显示 ACE Music**、**退出**（规则与未启用托盘选项时关闭窗口相同）、**退出（保持服务运行）**和**停止服务并退出**。
+- 托盘图标始终显示。点击图标可显示窗口；菜单包含**显示 Elite Sound V1**、**退出**（规则与未启用托盘选项时关闭窗口相同）、**退出（保持服务运行）**和**停止服务并退出**。
 - **关闭客户端（保持服务运行）**会关闭应用，独立运行的服务仍可供 CLI 或浏览器使用。
 - **停止服务并退出**会调用现有的正常关闭命令。如果关闭失败，客户端会保持打开并显示错误。
 - **重新连接服务**会返回设置界面，重新连接或启动服务。
@@ -112,8 +112,9 @@ sed -i '' 's#https://github.com/local/test/releases/download/v0.2.0/#http://127.
 (cd /tmp/update && for f in *.app.tar.gz; do mv "$f" "${f// /.}"; done; python3 -m http.server 8765) &
 # The older client, as a debug .app bundle (built before raising the version):
 #   python src/tools/build_desktop.py --debug --bundles app
+# <app> 是 src/desktop/src-tauri/tauri.conf.json 中 productName 对应的应用包名
 ACEMUSIC_UPDATE_URL=http://127.0.0.1:8765/latest.json \
-  "src/desktop/src-tauri/target/debug/bundle/macos/ACE Music.app/Contents/MacOS/acemusic-desktop"
+  "src/desktop/src-tauri/target/debug/bundle/macos/<app>.app/Contents/MacOS/acemusic-desktop"
 ```
 
 调试版接受 `http://` 清单；正式版要求 HTTPS。

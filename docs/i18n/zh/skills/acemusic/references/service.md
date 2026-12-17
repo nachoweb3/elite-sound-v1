@@ -70,7 +70,7 @@ acemusic service start \
 | `--draft-text N`、`--draft-music N` | 草稿模型每轮为文本（构思和乐谱）及音乐 token 提出的候选数量 | 范围为 0 到 8；0 表示禁用该阶段的候选生成。两项均为 0 时，MLX 和 C++ 不加载草稿模型。默认值由各后端自行决定；请在你的环境中实测 |
 | `--staged` | LM 完成生成并卸载后，再加载音频模型 | 减少模型同时占用的内存；所有 token 生成完毕后才开始生成音频，且禁用并发 |
 
-C++ 从 `MODELS/gguf/` 加载推理权重。它的 `--target`、`--dit` 和 `--decoder` 覆盖参数不会替换这些 GGUF 路径；原始目录还用于提供分词器和配置元数据。构建说明、实测结果和平台覆盖情况见仓库的[后端指南](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/acemusic/backend/README.md)。支持某个参数并不代表已在对应设备上测试过。
+C++ 从 `MODELS/gguf/` 加载推理权重。它的 `--target`、`--dit` 和 `--decoder` 覆盖参数不会替换这些 GGUF 路径；原始目录还用于提供分词器和配置元数据。构建说明、实测结果和平台覆盖情况见仓库的[后端指南](https://github.com/nachoweb3/elite-sound-v1/blob/main/acemusic/backend/README.md)。支持某个参数并不代表已在对应设备上测试过。
 
 高级选项包括 `--ar-python`、`--audio-python`、`--lm-device`、`--kv-cache-memory-bytes` 和 `--gpu-memory-utilization`。`acemusic service start --help` 和自动生成的[命令参考](cli.md#service-start)列出了所有选项。`ACEMUSIC_PYTHON` 选择模型执行器使用的解释器；`--ar-python` 和 `--audio-python` 选择其模型工作进程使用的解释器。
 
@@ -90,7 +90,7 @@ acemusic download --models /path/to/models --source modelscope --precision int4
 | --- | --- |
 | 子目录 | NVIDIA GPU：下载启动配置所选精度的语言模型（`lm`、`lm-int8` 或 `lm-int4`；若仓库没有该精度，则按服务的同一规则替换）、`dit` 和 `decoder`。Apple 芯片：下载 `lm`、`drafter`、`dit` 和 `decoder`。AMD GPU：下载 `lm`、`dit` 和 `decoder`；Linux 上的 ROCm vLLM 构建读取 `lm`，Windows 上的图捕获运行时会自行将其打包为 4 位。`--precision` 可指定其他精度的语言模型。 |
 | 下载平台 | `--source huggingface`、`modelscope` 或 `auto`（默认）：Hugging Face 在五秒内响应时使用它，否则使用 ModelScope。`HF_ENDPOINT` 和 `MODELSCOPE_DOMAIN` 用于指定镜像。 |
-| 仓库 | Hugging Face 上为 `ACE-Music/ACE-Music-V1-Flash`，ModelScope 上为 `ACEMusic/ACE-Music-V1-Flash`；`ACEMUSIC_MODEL_REPOSITORY` 可指定其他仓库。 |
+| 仓库 | 上游权重：Hugging Face 上为 `ACE-Music/ACE-Music-V1-Flash`，ModelScope 上为 `ACEMusic/ACE-Music-V1-Flash`；`ACEMUSIC_MODEL_REPOSITORY` 可指定其他仓库。 |
 | 访问令牌 | `HF_TOKEN` 或登录 Hugging Face 时保存的令牌；`MODELSCOPE_API_TOKEN`。访问私有仓库时，没有令牌的请求会被拒绝。 |
 | 存放目录 | 优先使用 `--models`，其次是已保存的模型文件夹，最后是 `$XDG_DATA_HOME/acemusic/models`（默认 `~/.local/share/acemusic/models`）。 |
 

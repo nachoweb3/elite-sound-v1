@@ -4,10 +4,11 @@ English · [简体中文](i18n/zh/docs/ACKNOWLEDGEMENTS.md) · [日本語](i18n/
 
 ## Acknowledgements
 
-ACE Music V1 Flash stands on the work of others. Thank you to the people behind:
+Elite Sound V1 stands on the work of others. It builds on the open-source ACE Music V1 Flash project (Apache 2.0); thank you to its authors and to the people behind:
 
 | Project | What this model takes from it |
 | --- | --- |
+| [ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) | the local generation engine and model pipeline that Elite Sound V1 builds on (Apache 2.0) |
 | [Towards Looped Models Done Right](https://arxiv.org/abs/2610.23036), [Part II](https://arxiv.org/abs/2610.06833) and [xLLM-Loop](https://github.com/ifm-ai/xllm-loop) | the looped transformer: a prelude, a shared recurrent block run more than once with an input write before each pass, and a coda |
 | [Qwen3.5](https://huggingface.co/Qwen/Qwen3.5-2B-Base) | the 2B language model architecture the loop is built into |
 | [DSpark](https://arxiv.org/abs/2607.05147), in [DeepSpec](https://github.com/deepseek-ai/DeepSpec) | the draft model that proposes several tokens at once |

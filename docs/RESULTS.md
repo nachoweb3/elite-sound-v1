@@ -2,7 +2,7 @@
 
 English · [简体中文](i18n/zh/docs/RESULTS.md) · [日本語](i18n/ja/docs/RESULTS.md) · [한국어](i18n/ko/docs/RESULTS.md)
 
-Quality and speed, in full. We measured every number in our own tables, and each can be measured again: see [Reproduce the results](REPRODUCE.md). The [comparison page](https://acemusic.ai/acemusic-v1-flash/) has every device and precision.
+Quality and speed, in full. We measured every number in our own tables, and each can be measured again: see [Reproduce the results](REPRODUCE.md). The tables below list every measured device and precision.
 
 ## Quality and speed overview
 
@@ -14,7 +14,7 @@ The figure places eleven systems by their WildSongBench overall index and their 
 
 | System | Quality | Alignment | Overall | First audio (s) | Source of the time |
 |---|---:|---:|---:|---:|---|
-| **ACE Music v1 Flash** | 80.26 | **86.30** | 83.28 | **6.06** | H100, measured, streaming |
+| **Elite Sound V1** | 80.26 | **86.30** | 83.28 | **6.06** | H100, measured, streaming |
 | Mureka 9 | 90.00 | 77.88 | 83.94 | 16 | web service, measured |
 | Suno v6 | 80.00 | 85.07 | 82.54 | 7.7 | web service, measured |
 | YuE2 | 77.28 | 85.10 | 81.19 | 54.7 | official model card, H800 |
@@ -55,7 +55,7 @@ The server evaluation covers the fixed-depth weights at two passes (F2) and the 
 | Flash, with score | 6.028 ± 0.031 | 6.744 ± 0.028 | **4.301 ± 0.019** | **4.353 ± 0.019** | 8.208 ± 0.017 | 0.469 ± 0.008 | **0.429 ± 0.010** | **4.778 ± 0.041** | 0.113 ± 0.013 |
 | YuE2, with score | 6.028 ± 0.024 | 6.744 ± 0.020 | 4.254 ± 0.017 | 4.298 ± 0.015 | **8.294 ± 0.011** | **0.502 ± 0.008** | 0.409 ± 0.010 | 4.699 ± 0.047 | 0.117 ± 0.013 |
 
-### ACE Song Bench (ASB)
+### SongBench (ASB)
 
 The [200 benchmark prompts](../acemusic/data/examples.json) are also available through `acemusic examples`. They cover 160 vocal songs in 30 languages and 40 instrumentals. One song per prompt and no selection. PER covers the 64 Chinese and English songs, the two languages its phonemizer supports.
 

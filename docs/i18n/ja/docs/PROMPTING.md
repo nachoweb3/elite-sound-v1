@@ -1,6 +1,6 @@
-# ACE Music V1 Flash のプロンプトの書き方
+# Elite Sound V1 のプロンプトの書き方
 
-曲の**説明**（キャプション）で目指す音を伝え、必要に応じてセクションタグ付きの**歌詞**を添えます。まずは `acemusic examples` で近い曲を探して書き換えてみましょう。内蔵の 200 例（`acemusic/data/examples.json`）は 30 言語をカバーし、インスト曲が 40 曲含まれます。[評価結果](RESULTS.md)の ACE Music SongBench でも同じ例を使っています。
+曲の**説明**（キャプション）で目指す音を伝え、必要に応じてセクションタグ付きの**歌詞**を添えます。まずは `acemusic examples` で近い曲を探して書き換えてみましょう。内蔵の 200 例（`acemusic/data/examples.json`）は 30 言語をカバーし、インスト曲が 40 曲含まれます。[評価結果](RESULTS.md)の SongBench でも同じ例を使っています。
 
 ## モデルが読み取る内容
 

@@ -7,7 +7,7 @@ Everything in [Results](RESULTS.md) can be measured again with public prompts an
 | What | Where |
 | --- | --- |
 | WildSongBench: prompts, exact inputs, seeds and the scorer for SongBench, PER, MuLan, AllMusicCaps and Q3O | [m-a-p/WildSongBench](https://huggingface.co/datasets/m-a-p/WildSongBench), section [Reproduce](https://huggingface.co/datasets/m-a-p/WildSongBench#reproduce-standard-yue2) |
-| ACE Music SongBench prompts | `acemusic examples --json`, the 200 examples shipped in [`acemusic/data/examples.json`](../acemusic/data/examples.json) |
+| SongBench prompts | `acemusic examples --json`, the 200 examples shipped in [`acemusic/data/examples.json`](../acemusic/data/examples.json) |
 | SongEval | [ASLP-lab/SongEval](https://github.com/ASLP-lab/SongEval) |
 | AudioBox Aesthetics (PQ) | [facebookresearch/audiobox-aesthetics](https://github.com/facebookresearch/audiobox-aesthetics) |
 | Speed on your machine | `acemusic profile`, see [Benchmark your machine](PROFILE.md) |

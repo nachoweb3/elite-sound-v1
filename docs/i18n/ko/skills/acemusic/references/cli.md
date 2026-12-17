@@ -11,14 +11,14 @@
 공통 동작은 [서비스 가이드](service.md)와 [작업 흐름](workflows.md)을 참조합니다.
 
 ```text
-ACE Music V1 Flash: songs on this computer
+Elite Sound V1 · by @nacho_web3: songs on this computer
 
 Usage: acemusic [COMMAND]
 
 Commands:
   setup       Prepare the shared Python environment with uv; does not start models
   hardware    Show this computer's GPU and the launch configuration chosen for it
-  update      Check whether a newer release of ACE Music is published
+  update      Check whether a newer release of Elite Sound V1 is published
   download    Download the model files this computer's configuration loads
   serve       Run the resident service in the foreground
   service     Start or stop the resident model service
@@ -91,7 +91,7 @@ Options:
 ## update
 
 ```text
-Check whether a newer release of ACE Music is published
+Check whether a newer release of Elite Sound V1 is published
 
 Usage: acemusic update [OPTIONS]
 

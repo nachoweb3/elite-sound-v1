@@ -8,10 +8,11 @@
 
 ## 致谢
 
-ACE Music V1 Flash 建立在前人的工作之上。感谢以下项目的贡献者：
+Elite Sound V1 建立在前人的工作之上，并基于开源项目 ACE Music V1 Flash（Apache 2.0）。感谢该项目的作者以及以下项目的贡献者：
 
 | 项目 | 本模型采用的成果 |
 | --- | --- |
+| [ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) | Elite Sound V1 所基于的本地生成引擎和模型流水线（Apache 2.0） |
 | [Towards Looped Models Done Right](https://arxiv.org/abs/2610.23036)、[Part II](https://arxiv.org/abs/2610.06833) 和 [xLLM-Loop](https://github.com/ifm-ai/xllm-loop) | 循环 Transformer：入口层、多次经过的共享核心（每次进入前执行一次循环写入）以及出口层 |
 | [Qwen3.5](https://huggingface.co/Qwen/Qwen3.5-2B-Base) | 作为基础的 2B 语言模型架构，循环机制在其中实现 |
 | [DSpark](https://arxiv.org/abs/2607.05147)（包含在 [DeepSpec](https://github.com/deepseek-ai/DeepSpec) 中） | 一次提出多个候选 token 的草稿模型 |

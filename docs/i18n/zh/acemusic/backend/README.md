@@ -330,7 +330,7 @@ C++ DiT 和解码器作为备用方案，默认不选用：在同一张显卡上
 
 ### 安装预编译程序
 
-选择与你安装的 ACE Music 相同发布版本中的 `acemusic-cpp-` 压缩包及其 `.sha256` 文件。使用开发版源码时，可选用最新匹配的主分支构建产物，或为你的分支手动运行工作流；先解压工作流产物。每个包都包含两个工作进程和 `llama-quantize`。[发布版本](https://github.com/ACE-Music/ACE-Music-V1-Flash/releases) · [C++ 后端包构建](https://github.com/ACE-Music/ACE-Music-V1-Flash/actions/workflows/cpp.yml)
+选择与你安装的 Elite Sound V1 相同发布版本中的 `acemusic-cpp-` 压缩包及其 `.sha256` 文件。使用开发版源码时，可选用最新匹配的主分支构建产物，或为你的分支手动运行工作流；先解压工作流产物。每个包都包含两个工作进程和 `llama-quantize`。[发布版本](https://github.com/nachoweb3/elite-sound-v1/releases) · [C++ 后端包构建](https://github.com/nachoweb3/elite-sound-v1/actions/workflows/cpp.yml)
 
 拉取请求会运行无需模型的检查，并列出受改动影响的构建目标。合并后才在 main 上自动编译。CI 将工作进程源码、包含的头文件、固定版本的 llama.cpp 构建及各目标的编译器设置，与上一版 main 比较。Windows Vulkan SDK 的变更只会触发对应包的构建。没有变化的目标即使缓存过期也会跳过。发布和手动运行会请求所有包，并构建其中缺少匹配二进制文件的包。
 

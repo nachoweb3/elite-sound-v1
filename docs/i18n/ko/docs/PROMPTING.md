@@ -1,6 +1,6 @@
-# ACE Music V1 Flash 프롬프트 작성법
+# Elite Sound V1 프롬프트 작성법
 
-곡의 소리를 담은 **설명**(캡션)을 쓰고, 필요하면 구간 태그가 있는 **가사**를 덧붙입니다. `acemusic examples`에서 원하는 곡과 가까운 예시를 찾아 바꿔 보세요. 내장 예시 200개(`acemusic/data/examples.json`)에는 30개 언어와 연주곡 40곡이 포함됩니다. [평가 결과](RESULTS.md)의 ACE Music SongBench에도 같은 프롬프트를 사용했습니다.
+곡의 소리를 담은 **설명**(캡션)을 쓰고, 필요하면 구간 태그가 있는 **가사**를 덧붙입니다. `acemusic examples`에서 원하는 곡과 가까운 예시를 찾아 바꿔 보세요. 내장 예시 200개(`acemusic/data/examples.json`)에는 30개 언어와 연주곡 40곡이 포함됩니다. [평가 결과](RESULTS.md)의 SongBench에도 같은 프롬프트를 사용했습니다.
 
 ## 모델이 읽는 내용
 

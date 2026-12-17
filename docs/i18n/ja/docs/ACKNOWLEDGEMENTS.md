@@ -8,10 +8,11 @@
 
 ## 謝辞
 
-ACE Music V1 Flash は、多くの方々の成果に支えられています。以下のプロジェクトに携わった皆様に感謝します。
+Elite Sound V1 は、多くの方々の成果に支えられています。オープンソースの ACE Music V1 Flash プロジェクト（Apache 2.0）を基盤としており、作者と以下のプロジェクトに携わった皆様に感謝します。
 
 | プロジェクト | このモデルに取り入れたもの |
 | --- | --- |
+| [ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) | Elite Sound V1 の基盤となるローカル生成エンジンとモデルパイプライン（Apache 2.0） |
 | [Towards Looped Models Done Right](https://arxiv.org/abs/2610.23036)、[Part II](https://arxiv.org/abs/2610.06833)、[xLLM-Loop](https://github.com/ifm-ai/xllm-loop) | 入力層、複数回通過する共有コア（各通過の前に再帰的な書き込みを実行）、出力層からなるループ型 Transformer |
 | [Qwen3.5](https://huggingface.co/Qwen/Qwen3.5-2B-Base) | ループを組み込む土台となる 2B 言語モデルのアーキテクチャ |
 | [DSpark](https://arxiv.org/abs/2607.05147)（[DeepSpec](https://github.com/deepseek-ai/DeepSpec) に収録） | 複数のトークンを一度に提案するドラフトモデル |

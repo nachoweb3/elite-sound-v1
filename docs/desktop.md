@@ -2,7 +2,7 @@
 
 English · [简体中文](i18n/zh/docs/desktop.md) · [日本語](i18n/ja/docs/desktop.md) · [한국어](i18n/ko/docs/desktop.md)
 
-ACE Music keeps its desktop client, CLI, service and inference code in one repository.
+Elite Sound V1 keeps its desktop client, CLI, service and inference code in one repository.
 The Tauri 2 client opens the existing web page from the local Rust service. The page,
 HTTP API, queue, song state and model parameters are shared with browser and CLI users.
 
@@ -114,7 +114,7 @@ between requests; each song does not reinstall dependencies or reload ready mode
 - With **Minimize to the tray when closed** (Settings on the music page, shown in the
   desktop only; saved as `close_to_tray` in `settings.json`), closing the window hides it
   instead, and the client and the service keep running.
-- The tray icon is always there. A click shows the window; its menu has **Show ACE Music**,
+- The tray icon is always there. A click shows the window; its menu has **Show Elite Sound V1**,
   **Quit** (the same rule as closing the window without the tray option),
   **Quit (keep service running)** and **Stop service and quit**.
 - **Close client (keep service running)** closes the app while the detached service
@@ -173,8 +173,9 @@ sed -i '' 's#https://github.com/local/test/releases/download/v0.2.0/#http://127.
 (cd /tmp/update && for f in *.app.tar.gz; do mv "$f" "${f// /.}"; done; python3 -m http.server 8765) &
 # The older client, as a debug .app bundle (built before raising the version):
 #   python src/tools/build_desktop.py --debug --bundles app
+# <app> is the bundle name from productName in src/desktop/src-tauri/tauri.conf.json
 ACEMUSIC_UPDATE_URL=http://127.0.0.1:8765/latest.json \
-  "src/desktop/src-tauri/target/debug/bundle/macos/ACE Music.app/Contents/MacOS/acemusic-desktop"
+  "src/desktop/src-tauri/target/debug/bundle/macos/<app>.app/Contents/MacOS/acemusic-desktop"
 ```
 
 Debug builds accept an `http://` manifest; release builds require HTTPS.
@@ -307,9 +308,8 @@ and `src/desktop/src-tauri/tauri.conf.json` (a desktop test checks they agree; t
 job refuses a tag that differs from `tauri.conf.json`), then push a version tag such as
 `v0.1.0` on the commit to release. With the update signing key the release also holds
 `latest.json` and the files it lists, and every client from 0.1.1 on offers the release. The
-release job also adds each installer under a name without the version
-(`ACE-Music-macOS-arm64.dmg`, `ACE-Music-Windows-x64-setup.exe`,
-`ACE-Music-Linux-x86_64.AppImage`, ...), so `releases/latest/download/<name>` is always the newest. The tag workflow
+release job also adds each installer under a name without the version, so
+`releases/latest/download/<name>` is always the newest. The tag workflow
 builds the desktop installers, CLI archives and C++ backend archives, then creates
 one GitHub Release containing those files, their checksums and both install scripts.
 It works in the repository where the tag is pushed. Check the Release assets before

@@ -1,14 +1,14 @@
 ---
 name: acemusic
-description: ACE Music V1 Flash와 `acemusic` 명령줄을 사용하여 로컬 컴퓨터에서 텍스트 설명과 선택 사항인 가사로 완성된 곡(48 kHz 스테레오, 최대 10분)을 생성합니다. 기존 곡의 커버 제작(멜로디와 코드는 유지하고 스타일과 보컬 변경), 특정 지점부터 곡 다시 생성, 로컬 곡 라이브러리 관리(업로드, 목록 조회, 상세 조회, 내보내기, 편집)도 지원합니다. 사용자가 노래나 연주곡을 만들거나 작곡, 생성, 커버해 달라고 요청하거나 ACE Music 곡을 관리하려고 할 때 사용합니다. 기존 오디오 파일 편집(믹싱, 자르기, 효과), 음성 또는 텍스트 음성 변환에는 사용하지 않습니다.
+description: Elite Sound V1와 `acemusic` 명령줄을 사용하여 로컬 컴퓨터에서 텍스트 설명과 선택 사항인 가사로 완성된 곡(48 kHz 스테레오, 최대 10분)을 생성합니다. 기존 곡의 커버 제작(멜로디와 코드는 유지하고 스타일과 보컬 변경), 특정 지점부터 곡 다시 생성, 로컬 곡 라이브러리 관리(업로드, 목록 조회, 상세 조회, 내보내기, 편집)도 지원합니다. 사용자가 노래나 연주곡을 만들거나 작곡, 생성, 커버해 달라고 요청하거나 Elite Sound V1 곡을 관리하려고 할 때 사용합니다. 기존 오디오 파일 편집(믹싱, 자르기, 효과), 음성 또는 텍스트 음성 변환에는 사용하지 않습니다.
 metadata:
   version: "0.2.2"
-  repository: https://github.com/ACE-Music/ACE-Music-V1-Flash
+  repository: https://github.com/nachoweb3/elite-sound-v1
 ---
 
-<a id="ace-music-make-songs-with-the-acemusic-command"></a>
+<a id="elite-sound-v1-make-songs-with-the-acemusic-command"></a>
 
-# ACE Music: `acemusic` 명령으로 곡 만들기
+# Elite Sound V1: `acemusic` 명령으로 곡 만들기
 
 [English](../../../../../skills/acemusic/SKILL.md) · [简体中文](../../../zh/skills/acemusic/guide.md) · [日本語](../../../ja/skills/acemusic/guide.md) · 한국어
 
@@ -93,7 +93,7 @@ acemusic run "jazz trio, upright bass, brushed drums, smoky male vocal" --cover 
 
 ## 문제 해결
 
-- `Error: could not reach the ACE Music service`: `ACEMUSIC_HOST`가 `acemusic serve`를 실행하지 않는 다른 컴퓨터를 가리키고 있습니다.
+- `Error: could not reach the Elite Sound V1 service`: `ACEMUSIC_HOST`가 `acemusic serve`를 실행하지 않는 다른 컴퓨터를 가리키고 있습니다.
 - `The service could not load its models`: `~/.config/acemusic/service.log`를 확인합니다. 보통 `models/` 폴더가 없거나 메모리가 부족할 때 발생합니다.
 - `A cover needs SheetSage2`: 출력된 절차에 따라 사용자가 설치합니다.
 - 다른 사람이 곡을 일시 중지하면 `run`은 종료 코드 1로 종료하고 `resume` 안내를 표시합니다. 곡 생성이 중지되면 생성된 부분의 오디오를 내보낼 수 있도록 `export` 안내를 표시하고 종료합니다.

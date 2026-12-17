@@ -2,7 +2,7 @@
 
 [English](../../../MUSA.md) · [简体中文](../../zh/docs/MUSA.md) · 日本語 · [한국어](../../ko/docs/MUSA.md)
 
-MUSA は Moore Threads の計算プラットフォームです。このページでは、Linux x86-64 上で ACE Music V1 Flash 用の MUSA 環境を準備します。PyTorch の MUSA ビルド、vLLM の MUSA ビルド、MATE 演算ライブラリ、および本パッケージを導入します。検証環境は MTT S5000（80 GB）、MUSA SDK 5.2.0、CPython 3.12、PyTorch 2.13、vLLM 0.32 です。
+MUSA は Moore Threads の計算プラットフォームです。このページでは、Linux x86-64 上で Elite Sound V1 用の MUSA 環境を準備します。PyTorch の MUSA ビルド、vLLM の MUSA ビルド、MATE 演算ライブラリ、および本パッケージを導入します。検証環境は MTT S5000（80 GB）、MUSA SDK 5.2.0、CPython 3.12、PyTorch 2.13、vLLM 0.32 です。
 
 ここでは uv を使わず、従うべきロックファイルもありません。MUSA の wheel は Moore Threads 自身のパッケージインデックスから配布され、単一の Python バージョン向けに固定されているため、自分で用意した仮想環境に pip で導入します。
 

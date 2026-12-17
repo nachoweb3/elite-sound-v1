@@ -2,7 +2,7 @@
 
 [English](../../../MUSA.md) · 简体中文 · [日本語](../../ja/docs/MUSA.md) · [한국어](../../ko/docs/MUSA.md)
 
-MUSA 是摩尔线程的计算平台。本页介绍如何在 Linux x86-64 上为 ACE Music V1 Flash 准备 MUSA 环境：PyTorch 的 MUSA 构建、vLLM 的 MUSA 构建、MATE 算子库和本软件包。验证环境为 MTT S5000（80 GB）、MUSA SDK 5.2.0、CPython 3.12、PyTorch 2.13 和 vLLM 0.32。
+MUSA 是摩尔线程的计算平台。本页介绍如何在 Linux x86-64 上为 Elite Sound V1 准备 MUSA 环境：PyTorch 的 MUSA 构建、vLLM 的 MUSA 构建、MATE 算子库和本软件包。验证环境为 MTT S5000（80 GB）、MUSA SDK 5.2.0、CPython 3.12、PyTorch 2.13 和 vLLM 0.32。
 
 本页不使用 uv，也没有锁文件可循：MUSA 的 wheel 包来自摩尔线程自己的软件源，只针对一个 Python 版本发布，因此用 pip 安装到你自己的虚拟环境中。
 

@@ -1,4 +1,4 @@
-# How ACE Music V1 Flash works
+# How Elite Sound V1 works
 
 English · [简体中文](i18n/zh/docs/HOW_IT_WORKS.md) · [日本語](i18n/ja/docs/HOW_IT_WORKS.md) · [한국어](i18n/ko/docs/HOW_IT_WORKS.md)
 

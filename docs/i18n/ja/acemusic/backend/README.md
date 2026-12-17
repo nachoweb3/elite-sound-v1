@@ -326,7 +326,7 @@ C++ の DiT とデコーダーは、デフォルトではなく、代替用の�
 
 ### ビルド済みプログラムをインストールする
 
-インストールした ACE Music と同じリリースから、`acemusic-cpp-` アーカイブと対応する `.sha256` ファイルを選んでください。開発用チェックアウトでは、main ブランチの最新の対応する成果物を使うか、対象のブランチでワークフローを手動実行し、まずワークフローの成果物を ZIP から展開してください。各パッケージには、両方のワーカーと `llama-quantize` が含まれます。[リリース](https://github.com/ACE-Music/ACE-Music-V1-Flash/releases) · [C++ バックエンドパッケージのビルド](https://github.com/ACE-Music/ACE-Music-V1-Flash/actions/workflows/cpp.yml)
+インストールした Elite Sound V1 と同じリリースから、`acemusic-cpp-` アーカイブと対応する `.sha256` ファイルを選んでください。開発用チェックアウトでは、main ブランチの最新の対応する成果物を使うか、対象のブランチでワークフローを手動実行し、まずワークフローの成果物を ZIP から展開してください。各パッケージには、両方のワーカーと `llama-quantize` が含まれます。[リリース](https://github.com/nachoweb3/elite-sound-v1/releases) · [C++ バックエンドパッケージのビルド](https://github.com/nachoweb3/elite-sound-v1/actions/workflows/cpp.yml)
 
 プルリクエストでは、モデルを使わない検証を実行し、変更の影響を受けるターゲットを一覧にします。自動コンパイルは、マージ後に main 上で行います。CI は、ワーカーのソース、取り込むヘッダー、固定した llama.cpp のビルド、ターゲットごとのコンパイラー設定を、直前の main のリビジョンと比較します。Windows の Vulkan SDK の変更では、そのパッケージだけをビルド対象にします。変更がないターゲットは、キャッシュが期限切れでもスキップします。リリース時と手動実行時は、すべてのパッケージを対象とし、対応するバイナリが利用できないものをビルドします。
 

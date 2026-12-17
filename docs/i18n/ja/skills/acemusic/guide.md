@@ -1,14 +1,14 @@
 ---
 name: acemusic
-description: ACE Music V1 Flash と `acemusic` コマンドラインを使い、テキストによる説明と任意の歌詞から、ローカルマシン上で曲全体（48 kHz ステレオ、最大 10 分）を生成します。既存の曲のカバー（メロディーとコードを保ち、スタイルと歌声を変更）、指定位置からの再生成、ローカルの曲ライブラリの管理（アップロード、一覧表示、詳細表示、エクスポート、編集）にも対応します。ユーザーが曲やインストゥルメンタルの作成、作曲、生成、カバー、または ACE Music の曲の管理を依頼したときに使います。既存のオーディオファイルの編集（ミキシング、トリミング、エフェクト）、音声やテキスト読み上げは対象外です。
+description: Elite Sound V1 と `acemusic` コマンドラインを使い、テキストによる説明と任意の歌詞から、ローカルマシン上で曲全体（48 kHz ステレオ、最大 10 分）を生成します。既存の曲のカバー（メロディーとコードを保ち、スタイルと歌声を変更）、指定位置からの再生成、ローカルの曲ライブラリの管理（アップロード、一覧表示、詳細表示、エクスポート、編集）にも対応します。ユーザーが曲やインストゥルメンタルの作成、作曲、生成、カバー、または Elite Sound V1 の曲の管理を依頼したときに使います。既存のオーディオファイルの編集（ミキシング、トリミング、エフェクト）、音声やテキスト読み上げは対象外です。
 metadata:
   version: "0.2.2"
-  repository: https://github.com/ACE-Music/ACE-Music-V1-Flash
+  repository: https://github.com/nachoweb3/elite-sound-v1
 ---
 
-<a id="ace-music-make-songs-with-the-acemusic-command"></a>
+<a id="elite-sound-v1-make-songs-with-the-acemusic-command"></a>
 
-# ACE Music：`acemusic` コマンドで曲を作る
+# Elite Sound V1：`acemusic` コマンドで曲を作る
 
 [English](../../../../../skills/acemusic/SKILL.md) · [简体中文](../../../zh/skills/acemusic/guide.md) · 日本語 · [한국어](../../../ko/skills/acemusic/guide.md)
 
@@ -93,7 +93,7 @@ acemusic run "jazz trio, upright bass, brushed drums, smoky male vocal" --cover 
 
 ## 問題が起きたとき
 
-- `Error: could not reach the ACE Music service`：`ACEMUSIC_HOST` が、`acemusic serve` を実行していない別のマシンを指しています。
+- `Error: could not reach the Elite Sound V1 service`：`ACEMUSIC_HOST` が、`acemusic serve` を実行していない別のマシンを指しています。
 - `The service could not load its models`：`~/.config/acemusic/service.log` を確認してください。通常は `models/` フォルダーが見つからないか、メモリが不足しています。
 - `A cover needs SheetSage2`：表示された手順に従ってください。インストールはユーザーが行います。
 - 他の人が曲を一時停止すると、`run` は終了コード 1 で終了し、`resume` の案内を表示します。曲が停止された場合は、生成済みのオーディオを取り出すための `export` の案内を表示して終了します。

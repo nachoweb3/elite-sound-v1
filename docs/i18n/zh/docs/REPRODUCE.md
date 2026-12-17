@@ -9,7 +9,7 @@
 | 项目 | 获取方式 |
 | --- | --- |
 | WildSongBench：提示词、确切输入、随机种子，以及 SongBench、PER、MuLan、AllMusicCaps 和 Q3O 的评分工具 | [m-a-p/WildSongBench](https://huggingface.co/datasets/m-a-p/WildSongBench)，参见[复现](https://huggingface.co/datasets/m-a-p/WildSongBench#reproduce-standard-yue2)一节 |
-| ACE Music SongBench 提示词 | `acemusic examples --json`，即随项目提供的 [`acemusic/data/examples.json`](../../../../acemusic/data/examples.json) 中的 200 个示例 |
+| SongBench 提示词 | `acemusic examples --json`，即随项目提供的 [`acemusic/data/examples.json`](../../../../acemusic/data/examples.json) 中的 200 个示例 |
 | SongEval | [ASLP-lab/SongEval](https://github.com/ASLP-lab/SongEval) |
 | AudioBox Aesthetics (PQ) | [facebookresearch/audiobox-aesthetics](https://github.com/facebookresearch/audiobox-aesthetics) |
 | 你电脑上的生成速度 | `acemusic profile`，参见[为你的电脑测速](PROFILE.md) |

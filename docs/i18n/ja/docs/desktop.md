@@ -4,7 +4,7 @@
 
 [English](../../../desktop.md) · [简体中文](../../zh/docs/desktop.md) · 日本語 · [한국어](../../ko/docs/desktop.md)
 
-ACE Music は、デスクトップクライアント、CLI、サービス、推論コードを 1 つのリポジトリで管理しています。Tauri 2 クライアントは、ローカルの Rust サービスが提供する既存のWeb ページを開きます。ページ、HTTP API、キュー、曲の状態、モデルのパラメーターは、ブラウザーや CLI から使う場合も共通です。
+Elite Sound V1 は、デスクトップクライアント、CLI、サービス、推論コードを 1 つのリポジトリで管理しています。Tauri 2 クライアントは、ローカルの Rust サービスが提供する既存のWeb ページを開きます。ページ、HTTP API、キュー、曲の状態、モデルのパラメーターは、ブラウザーや CLI から使う場合も共通です。
 
 このページでは、インストール、Python 環境、クライアントのビルドについて説明します。アプリの使い方は[アプリガイド](APP.md)を参照してください。
 
@@ -77,7 +77,7 @@ GUI と CLI は 1 つのサービスを共有し、デフォルトではポー�
 
 - ウィンドウを閉じると、このクライアントが起動したサービスは停止し、モデルが使用していたメモリを解放します。クライアントの接続時点ですでに動作していたサービス（CLI から起動したサービスなど）は、そのまま動作を続けます。サービスを停止できなかった場合は、その旨が表示され、サービスは動作し続けます。
 - **閉じたときにトレイに最小化** を有効にすると、ウィンドウを閉じた際には非表示になるだけで、クライアントとサービスは動作を続けます。この設定は音楽ページの設定にあり、デスクトップアプリでのみ表示されます。`settings.json` の `close_to_tray` に保存されます。
-- トレイアイコンは常に表示されます。クリックするとウィンドウが表示されます。メニューには **ACE Music を表示**、**終了**（トレイに最小化する設定を無効にしてウィンドウを閉じた場合と同じ動作）、**終了（サービスは継続）**、**サービスを停止して終了** があります。
+- トレイアイコンは常に表示されます。クリックするとウィンドウが表示されます。メニューには **Elite Sound V1 を表示**、**終了**（トレイに最小化する設定を無効にしてウィンドウを閉じた場合と同じ動作）、**終了（サービスは継続）**、**サービスを停止して終了** があります。
 - **クライアントを閉じる（サービスは継続）** を選ぶと、アプリを閉じても、独立したプロセスとして動作するサービスは CLI やブラウザーから引き続き利用できます。
 - **サービスを停止して終了** は、既存の正常終了コマンドを呼び出します。終了処理に失敗した場合は、クライアントを開いたままエラーを表示します。
 - **サービスに再接続** は、セットアップ画面に戻り、接続または起動をやり直します。
@@ -112,8 +112,9 @@ sed -i '' 's#https://github.com/local/test/releases/download/v0.2.0/#http://127.
 (cd /tmp/update && for f in *.app.tar.gz; do mv "$f" "${f// /.}"; done; python3 -m http.server 8765) &
 # The older client, as a debug .app bundle (built before raising the version):
 #   python src/tools/build_desktop.py --debug --bundles app
+# <app> は src/desktop/src-tauri/tauri.conf.json の productName に対応するバンドル名です
 ACEMUSIC_UPDATE_URL=http://127.0.0.1:8765/latest.json \
-  "src/desktop/src-tauri/target/debug/bundle/macos/ACE Music.app/Contents/MacOS/acemusic-desktop"
+  "src/desktop/src-tauri/target/debug/bundle/macos/<app>.app/Contents/MacOS/acemusic-desktop"
 ```
 
 デバッグビルドは `http://` のマニフェストを受け付けます。リリースビルドには HTTPS が必要です。

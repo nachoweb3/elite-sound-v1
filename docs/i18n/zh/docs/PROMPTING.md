@@ -1,8 +1,8 @@
-# ACE Music V1 Flash 提示词写法
+# Elite Sound V1 提示词写法
 
 一首歌由两段文字生成：一段**描述**（caption），说明歌应该听起来怎样；一段可选的**歌词**，带段落标签。本文说明模型读到的是什么、每部分怎么写，以及文字不够用时哪些参数可以直接指定。
 
-200 个内置示例（`acemusic examples`，`acemusic/data/examples.json`）是最好的参考：覆盖 30 种语言和 40 首纯音乐，也是[结果](RESULTS.md)中 ACE Music SongBench 使用的提示词。从一个接近你想要的示例开始改，最省事。
+200 个内置示例（`acemusic examples`，`acemusic/data/examples.json`）是最好的参考：覆盖 30 种语言和 40 首纯音乐，也是[结果](RESULTS.md)中 SongBench 使用的提示词。从一个接近你想要的示例开始改，最省事。
 
 ## 模型读到什么
 

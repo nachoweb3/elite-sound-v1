@@ -84,7 +84,7 @@ protocol.
 These packages were installed without replacing PyTorch or the generation packages:
 
 ```sh
-uv pip install --python "<ACE_MUSIC_VENV>/Scripts/python.exe" --no-deps \
+uv pip install --python "<ELITE_SOUND_VENV>/Scripts/python.exe" --no-deps \
   demucs==4.1.0 julius==0.2.8 lameenc==1.9.0 sphn==0.2.1
 ```
 
