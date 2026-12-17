@@ -12,7 +12,7 @@ use serde_json::{Value, json};
 use std::{sync::Mutex, time::Duration};
 
 /// The repository releases are published in.
-pub const REPOSITORY: &str = "ACE-Music/ACE-Music-V1-Flash";
+pub const REPOSITORY: &str = "nachoweb3/elite-sound-v1";
 /// The settings field that turns the check at start on (missing: on) or off.
 pub const AUTO: &str = "check_updates";
 /// The settings field that lets the desktop client download a new release by itself

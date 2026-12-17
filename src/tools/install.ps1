@@ -1,6 +1,6 @@
-# Install ACE Music V1 Flash on Windows from a terminal.
+# Install Elite Sound V1 on Windows from a terminal.
 #
-#   irm https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.ps1 | iex
+#   irm https://github.com/nachoweb3/elite-sound-v1/releases/latest/download/install.ps1 | iex
 #
 # On a first install from a release the script downloads
 # acemusic.exe from the latest release, checks it against the published checksum, prepares
@@ -26,7 +26,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-$Repository = "ACE-Music/ACE-Music-V1-Flash"
+$Repository = "nachoweb3/elite-sound-v1"
 
 if ($Help) {
     "Usage: install.ps1 [-Prefix DIR]                      program, environment and models"
@@ -49,7 +49,7 @@ function Stop-Install([string]$Message, [int]$Code = 1) {
 # Download the program for this computer from the latest release into a new folder.
 function Get-ReleaseArchive([string]$Staging) {
     if ($env:PROCESSOR_ARCHITECTURE -ne "AMD64") {
-        Stop-Install "There is no prebuilt program for Windows $($env:PROCESSOR_ARCHITECTURE). Build it from source: https://github.com/$Repository#install"
+        Stop-Install "There is no prebuilt program for Windows $($env:PROCESSOR_ARCHITECTURE). Build it from source: https://github.com/$Repository#instalación-en-windows"
     }
     $asset = "acemusic-windows-amd64.zip"
     $base = if ($env:ACEMUSIC_RELEASE_BASE_URL) { $env:ACEMUSIC_RELEASE_BASE_URL } else { "https://github.com/$Repository/releases/latest/download" }
@@ -170,8 +170,9 @@ function Install-AceMusic {
         Write-Host "To run it as acemusic, add this directory to PATH: $Prefix"
     }
     if ($complete) {
-        Write-Host "Ready. Make a song:"
-        Write-Host "  $program run `"Warm jazz piano`" -o piano.flac"
+        Write-Host "Ready. Start the studio:"
+        Write-Host "  $program service start"
+        Write-Host "Then open http://127.0.0.1:23765 in your browser."
     } else {
         if ($replaced) {
             Write-Host "Existing settings and models were left unchanged."

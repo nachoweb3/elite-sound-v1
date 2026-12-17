@@ -5,6 +5,10 @@ instruments from any finished song in the Elite Sound V1 library. Everything run
 this computer: no upload, no external API and no subscription. The generation
 engine and the installed generation model are never changed.
 
+Before the first separation, open **Settings → Audio Separation Models** and install
+**HTDemucs 6-stem** (about 52 MB); the download asks for confirmation. **HTDemucs**
+(about 80 MB) is the optional 4-stem fallback.
+
 ## Using it
 
 - Open a song from the library and press **Separate Audio** in the song actions,

@@ -100,11 +100,29 @@ Probado con una canción generada de 161,8 s en un equipo con **NVIDIA GeForce R
 
 Son medidas de este equipo concreto; el tiempo depende de la GPU, la VRAM libre y los stems elegidos.
 
-## Cómo ejecutarlo
+## Instalación en Windows
 
-Este repositorio contiene el código fuente; **no hay instaladores precompilados publicados todavía**.
+La release incluye una build precompilada para **Windows x64**: [descargar la última release](https://github.com/nachoweb3/elite-sound-v1/releases/latest).
 
-Requisitos principales: Rust 1.89 o superior (1.90 para la app de escritorio), Python 3.12 o superior para el entorno gestionado con `uv`, y en Windows las Build Tools de Visual Studio con MSVC. Consulta [docs/INSTALL.md](docs/INSTALL.md) para todos los backends, precisión y hardware.
+Abre PowerShell y ejecuta el instalador:
+
+```powershell
+irm https://github.com/nachoweb3/elite-sound-v1/releases/latest/download/install.ps1 | iex
+```
+
+El instalador descarga `acemusic-windows-amd64.zip`, verifica su SHA-256, instala `acemusic.exe` en `%USERPROFILE%\.local\bin`, prepara el entorno Python con `uv` y descarga los modelos de generación para tu GPU. Después:
+
+```powershell
+acemusic service start
+```
+
+y abre **http://127.0.0.1:23765** en el navegador. La primera vez se descargan varios GB (unos 13 GB de modelos más el entorno). La instalación automática necesita una GPU NVIDIA; para AMD o una instalación manual, consulta [docs/WINDOWS.md](docs/WINDOWS.md).
+
+Para separar stems: entra en **Settings → Audio Separation Models**, descarga **HTDemucs 6-stem** (unos 52 MB, con confirmación), abre una canción y pulsa **Separate Audio**. Elige **Vocal Separation** (vocals + instrumental) o **Multi-Stem Separation** (hasta 6 stems), el formato y el destino. El original nunca se modifica y puedes descargar cada stem o todos en un ZIP. Guía completa: [docs/WINDOWS.md](docs/WINDOWS.md) y [docs/SEPARATION.md](docs/SEPARATION.md).
+
+### Desde el código fuente
+
+Requisitos: Rust 1.89 o superior (1.90 para la app de escritorio), Python 3.12 o superior para el entorno gestionado con `uv`, y en Windows las Build Tools de Visual Studio con MSVC. Consulta [docs/INSTALL.md](docs/INSTALL.md) para todos los backends, precisión y hardware.
 
 ```sh
 # Compilar el programa (Windows, Linux o macOS)
@@ -133,6 +151,7 @@ En la primera puesta en marcha, la app prepara su entorno Python y los modelos d
 
 | Documento | Qué cubre |
 | --- | --- |
+| [Windows x64](docs/WINDOWS.md) | Instalación desde la release, inicio y separación de stems paso a paso |
 | [Instalación y modelos](docs/INSTALL.md) | Hardware, backends, precisión, modelos y compilación |
 | [AI Stem Separator](docs/SEPARATION.md) | Uso, motores, modelos, API y decisiones técnicas |
 | [App](docs/APP.md) y [escritorio](docs/desktop.md) | Interfaz, biblioteca, ajustes y cliente de escritorio |

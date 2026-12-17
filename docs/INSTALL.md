@@ -27,15 +27,15 @@ Native clients prepare their Python environment with uv. Developers need Python 
 
 ## Install
 
-On a first install, one line installs the `acemusic` program, its Python environment and the models for your GPU. If a CLI already exists at the install path, the scripts replace only the program. They leave the running service, settings and models alone:
+On a first install, one line installs the `acemusic` program, its Python environment and the models for your GPU. If a CLI already exists at the install path, the scripts replace only the program. They leave the running service, settings and models alone.
 
-```sh
-curl -fsSL https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.sh | sh    # macOS (Apple silicon), Linux (x86-64)
-```
+The prebuilt release in this repository is for **Windows x64**:
 
 ```powershell
-irm https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.ps1 | iex         # Windows
+irm https://github.com/nachoweb3/elite-sound-v1/releases/latest/download/install.ps1 | iex
 ```
+
+See [WINDOWS.md](WINDOWS.md) for the step-by-step Windows guide, including stem separation. For Linux and macOS, build from source below or use the upstream release scripts.
 
 Then `acemusic run "Warm jazz piano" -o piano.flac`. The scripts are [install.sh](../src/tools/install.sh) and [install.ps1](../src/tools/install.ps1); they check the download against its published checksum and leave PATH and shell startup files alone.
 
@@ -44,8 +44,8 @@ The desktop client lives in `src/desktop/` and reuses the current web page. The 
 The following steps are for developers working from source.
 
 ```sh
-git clone https://github.com/ACE-Music/ACE-Music-V1-Flash.git
-cd ACE-Music-V1-Flash
+git clone https://github.com/nachoweb3/elite-sound-v1.git
+cd elite-sound-v1
 ```
 
 Then install the part that matches your machine. With [uv](https://docs.astral.sh/uv/):
