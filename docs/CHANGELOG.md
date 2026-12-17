@@ -9,6 +9,7 @@ Notable changes to Elite Sound V1. Versions follow [Semantic Versioning](https:/
 ## 0.2.2
 
 - Elite Sound V1: local AI Stem Separator (Demucs 4.1.0), Windows x64 release installer, and Spanish documentation.
+- Elite Sound DAW: integrated multitrack editor for separated stems or imported audio, with waveforms, mute/solo, per-track and master volume, timeline seeking and stereo WAV mix export. Open it from the DAW button, a finished song, or a separation result. It is a Web Audio editor inspired by Ardour, not an Ardour fork.
 - Change the vocal octave of a cover while keeping the accompaniment in place, or transpose the whole score. SheetSage2 releases unused Metal buffers during long transcriptions on Apple silicon.
 - Choose where to save desktop audio before encoding begins. Cancelling skips the export. The desktop app saves JSON inputs directly, fixing an invalid HTTP address error on Windows. The delete button stays visible in compact libraries.
 - Upgrading the CLI preserves models and settings. Native startup checks that a nearby Python installation actually contains Elite Sound V1.

@@ -1,6 +1,8 @@
 // AI STEM SEPARATOR: song panel, background job tracking, players and model settings.
 // Everything here talks to the local Elite Sound V1 service; no audio leaves the computer.
 
+import {openDaw} from "/daw-bridge.js";
+
 const $ = (id) => document.getElementById(id);
 
 const ACTIVE = new Set(["queued", "preparing_audio", "loading_model", "separating", "processing_output", "saving"]);
@@ -924,6 +926,7 @@ function renderResults(body) {
     h("p", { class: "sep-job-meta", text: `Output folder: ${job.output_dir || ""}` }),
     h("div", { class: "sep-result-actions" },
       h("a", { class: "sep-btn primary", href: `/api/separations/${encodeURIComponent(job.id)}/zip`, attrs: { download: "" }, text: "Download All Stems (ZIP)" }),
+      h("button", { type: "button", class: "sep-btn", text: "Open in DAW", on: { click: () => openDaw({ jobId: job.id, songId: job.song_id, title: job.song_title || songwriter?.title || "" }) } }),
       h("button", { type: "button", class: "sep-btn", text: "Open Output Folder", on: { click: async (event) => {
         const button = event.currentTarget;
         button.disabled = true;

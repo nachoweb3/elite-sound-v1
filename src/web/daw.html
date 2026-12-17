@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Elite Sound DAW · by @nacho_web3</title>
+  <link rel="icon" href="/logo.jpg">
+  <link rel="stylesheet" href="/daw.css">
+</head>
+<body>
+  <header class="daw-top">
+    <a class="daw-brand" href="/" aria-label="Elite Sound V1">
+      <span class="daw-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2.5 12h3l2.2-6 3.2 12 3-9 2 4.5 1.6-1.5h3.5"/>
+        </svg>
+      </span>
+      <strong>Elite Sound</strong>
+      <span class="daw-edition">DAW</span>
+    </a>
+    <span class="daw-byline">by <a href="https://x.com/nacho_web3" target="_blank" rel="noopener">@nacho_web3</a></span>
+    <div class="daw-top-actions">
+      <a class="daw-quiet" href="/">← Elite Sound</a>
+      <button id="daw-import" type="button" class="daw-primary">＋ Importar pistas</button>
+      <input id="daw-files" type="file" accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a,.aac,.opus" multiple hidden>
+      <button id="daw-export" type="button" class="daw-quiet" disabled>Exportar mezcla WAV</button>
+    </div>
+  </header>
+
+  <main class="daw-shell">
+    <section class="daw-transport" aria-label="Controles de reproducción">
+      <div class="daw-transport-buttons">
+        <button id="daw-rewind" type="button" class="daw-round" title="Volver al inicio (Inicio)" aria-label="Volver al inicio" disabled>⏮</button>
+        <button id="daw-play" type="button" class="daw-round daw-play" title="Reproducir (Espacio)" aria-label="Reproducir" disabled>▶</button>
+        <button id="daw-stop" type="button" class="daw-round" title="Detener" aria-label="Detener" disabled>■</button>
+      </div>
+      <div class="daw-time" aria-live="off">
+        <span id="daw-current">0:00</span>
+        <span class="daw-sep">/</span>
+        <span id="daw-total">0:00</span>
+      </div>
+      <div class="daw-master">
+        <label for="daw-master-volume">Master</label>
+        <input id="daw-master-volume" type="range" min="0" max="100" step="1" value="100">
+        <span id="daw-master-value">100%</span>
+      </div>
+      <div class="daw-status" id="daw-status" role="status">Sin pistas</div>
+    </section>
+
+    <section class="daw-workspace" id="daw-drop" aria-label="Pistas del proyecto">
+      <div class="daw-ruler" id="daw-ruler" hidden>
+        <div class="daw-ruler-inner" id="daw-ruler-inner"></div>
+      </div>
+      <div class="daw-tracks" id="daw-tracks" hidden>
+        <div class="daw-playhead" id="daw-playhead" hidden aria-hidden="true"></div>
+      </div>
+
+      <div class="daw-empty" id="daw-empty">
+        <span class="daw-empty-kicker">ELITE SOUND DAW</span>
+        <h1>Tu estudio multipista</h1>
+        <p>Importa beat, voz e instrumentos por separado, o carga las pistas que ya separaste en Elite Sound.</p>
+        <div class="daw-empty-actions">
+          <button id="daw-empty-import" type="button" class="daw-primary">Importar pistas</button>
+          <a class="daw-quiet" href="/">Volver a Elite Sound</a>
+        </div>
+        <details class="daw-library" id="daw-library">
+          <summary>Cargar pistas separadas de Elite Sound</summary>
+          <div class="daw-library-body">
+            <select id="daw-song-select" aria-label="Canción con pistas separadas">
+              <option value="">Cargando biblioteca…</option>
+            </select>
+            <button id="daw-load-song" type="button" class="daw-primary" disabled>Cargar en el DAW</button>
+          </div>
+          <p class="daw-hint">Las pistas se cargan desde la carpeta local de Elite Sound. Nada se sube a Internet.</p>
+        </details>
+        <p class="daw-hint">También puedes arrastrar archivos de audio aquí.</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/daw.js"></script>
+</body>
+</html>

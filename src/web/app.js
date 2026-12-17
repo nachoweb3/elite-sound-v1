@@ -5,6 +5,7 @@ import {applyStatic, language, languageNames, languages, serverText, setLanguage
 import {savePrompt, setupPrompts} from "/prompts.js";
 import {setupProfile} from "/profile.js";
 import {initSeparation, openSeparation, syncSongButton} from "/separation.js";
+import {openDaw} from "/daw-bridge.js";
 
 const $ = (id) => document.getElementById(id);
 const STATES = ["idle","queued","running","pausing","paused","stopped","complete","failed"];
@@ -537,6 +538,7 @@ function showSong() {
   const song=active?.song;
   $("song-head").hidden=$("song-place").hidden=!song;
   $("song-separate").hidden=!song||active?.status!=="complete";
+  $("song-daw").hidden=!song||active?.status!=="complete";
   if(song) syncSongButton(active.id);
   if(!song) {
     $("bar-cover-play").hidden=true;
@@ -2750,6 +2752,10 @@ $("stop-service").onclick=async()=>{
 };
 
 $("sampling-reset").onclick=()=>{ if(samplingDefaults) fillSampling(samplingDefaults); };
+
+// Elite Sound DAW: top-bar entry and the current song's stems.
+$("daw-open").onclick=()=>openDaw();
+$("song-daw").onclick=()=>{ if(active?.id) openDaw({songId:active.id,title:active.song?.title||""}); };
 
 // AI Stem Separator: song actions, background job chip and model settings.
 initSeparation({

@@ -76,6 +76,14 @@ El motor instalado es **Demucs 4.1.0**, dentro del entorno Python gestionado por
 
 **Sobre ACE-Step 1.5 Extract:** su tarea `extract` exige un modelo **Base** (`acestep-v15-base` o `acestep-v15-xl-base`). Elite Sound V1 instala modelos Flash / Turbo de generación y no tiene ningún Base; además, el XL Base pide al menos 12 GB de VRAM. La app lo explica en Ajustes y nunca cambia, descarga ni sustituye el modelo de generación instalado. La interfaz del motor es independiente y podría admitir otros motores en el futuro.
 
+### Elite Sound DAW
+
+- **Multipista local:** botón **DAW** en la barra superior, **Abrir en DAW** en cada canción terminada y **Open in DAW** en los resultados de separación. También se abre en `/daw.html`.
+- **Pistas separadas e importación:** carga las pistas de una separación de Elite Sound o importa/arrastra WAV, MP3, FLAC, OGG, M4A, AAC u OPUS.
+- **Mezcla:** reproducción, pausa, detener, playhead en la línea de tiempo, waveforms, mute (`M`), solo (`S`), volumen por pista y master.
+- **Exportar:** renderiza la mezcla a WAV estéreo 16 bits a 48 kHz aplicando mute, solo, volumen y master. El audio no sale del equipo.
+- **Alcance:** DAW simplificado con Web Audio API, inspirado en el modelo multipista de [Ardour](https://github.com/Ardour/ardour); no es un fork compilado de Ardour. Guía: [docs/DAW.md](docs/DAW.md).
+
 ### Estudio, escritorio y línea de comandos
 
 - **Programa único:** `acemusic` funciona como app web local, servicio en segundo plano con API HTTP, cliente de línea de comandos, app de escritorio y skill para agentes.

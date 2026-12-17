@@ -1,8 +1,12 @@
 //! The web page's files, compiled into the program, and a version that changes when any of them does.
 
 /// Every file `static_file` serves.
-const STATIC_PATHS: [&str; 24] = [
+const STATIC_PATHS: [&str; 28] = [
     "/",
+    "/daw.html",
+    "/daw.css",
+    "/daw.js",
+    "/daw-bridge.js",
     "/app.js",
     "/stage-timeline.js",
     "/profile.js",
@@ -54,6 +58,22 @@ pub(super) fn static_file(path: &str) -> Option<(&'static str, &'static [u8])> {
         "/" => (
             "text/html; charset=utf-8",
             include_bytes!("../../../../web/index.html"),
+        ),
+        "/daw.html" => (
+            "text/html; charset=utf-8",
+            include_bytes!("../../../../web/daw.html"),
+        ),
+        "/daw.css" => (
+            "text/css; charset=utf-8",
+            include_bytes!("../../../../web/daw.css"),
+        ),
+        "/daw.js" => (
+            "text/javascript; charset=utf-8",
+            include_bytes!("../../../../web/daw.js"),
+        ),
+        "/daw-bridge.js" => (
+            "text/javascript; charset=utf-8",
+            include_bytes!("../../../../web/daw-bridge.js"),
         ),
         "/app.js" => (
             "text/javascript; charset=utf-8",
