@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>ローカル AI 音楽スタジオ + ステム分離</strong><br>
-  制作: <a href="https://x.com/nacho_web3">@nacho_web3</a>
+  制作: <a href="https://x.com/nacho_web3_">@nacho_web3_</a>
 </p>
 
 <p align="center">
@@ -95,4 +95,4 @@ acemusic service start
 
 ソースコードは [Apache License 2.0](../../../LICENSE) で公開されています。モデルの重みは元のライセンスに従います。サードパーティのコンポーネントは [謝辞とサードパーティコード](../../ACKNOWLEDGEMENTS.md) に記載しています。
 
-**Elite Sound V1** は [@nacho_web3](https://x.com/nacho_web3) が開発・維持しています。生成エンジンはオープンソースの ACE Music V1 Flash（Apache 2.0）を基盤としています。
+**Elite Sound V1** は [@nacho_web3_](https://x.com/nacho_web3_) が開発・維持しています。生成エンジンはオープンソースの ACE Music V1 Flash（Apache 2.0）を基盤としています。

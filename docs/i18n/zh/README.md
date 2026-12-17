@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>本地 AI 音乐工作室 + 分轨工具</strong><br>
-  作者：<a href="https://x.com/nacho_web3">@nacho_web3</a>
+  作者：<a href="https://x.com/nacho_web3_">@nacho_web3_</a>
 </p>
 
 <p align="center">
@@ -95,4 +95,4 @@ acemusic service start
 
 源代码采用 [Apache License 2.0](../../../LICENSE)。模型权重遵循各自的原始许可证。第三方组件列在 [致谢与第三方代码](../../ACKNOWLEDGEMENTS.md) 中。
 
-**Elite Sound V1** 由 [@nacho_web3](https://x.com/nacho_web3) 开发和维护。生成引擎基于开源项目 ACE Music V1 Flash（Apache 2.0）。
+**Elite Sound V1** 由 [@nacho_web3_](https://x.com/nacho_web3_) 开发和维护。生成引擎基于开源项目 ACE Music V1 Flash（Apache 2.0）。

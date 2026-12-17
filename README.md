@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Estudio local de música con IA + separador de stems</strong><br>
-  Creado por <a href="https://x.com/nacho_web3">@nacho_web3</a>
+  Creado por <a href="https://x.com/nacho_web3_">@nacho_web3_</a>
 </p>
 
 <p align="center">
@@ -174,4 +174,4 @@ En la primera puesta en marcha, la app prepara su entorno Python y los modelos d
 
 Código fuente bajo [Apache License 2.0](LICENSE). Los pesos de los modelos conservan sus licencias originales; los componentes de terceros están listados en [Agradecimientos y código de terceros](docs/ACKNOWLEDGEMENTS.md).
 
-**Elite Sound V1** está desarrollado y mantenido por [@nacho_web3](https://x.com/nacho_web3). El motor de generación se apoya en el proyecto open source ACE Music V1 Flash (Apache 2.0).
+**Elite Sound V1** está desarrollado y mantenido por [@nacho_web3_](https://x.com/nacho_web3_). El motor de generación se apoya en el proyecto open source ACE Music V1 Flash (Apache 2.0).

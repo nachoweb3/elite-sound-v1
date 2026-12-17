@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>로컬 AI 음악 스튜디오 + 스템 분리</strong><br>
-  제작: <a href="https://x.com/nacho_web3">@nacho_web3</a>
+  제작: <a href="https://x.com/nacho_web3_">@nacho_web3_</a>
 </p>
 
 <p align="center">
@@ -95,4 +95,4 @@ acemusic service start
 
 소스 코드는 [Apache License 2.0](../../../LICENSE)으로 배포됩니다. 모델 가중치는 원래 라이선스를 따릅니다. 서드파티 구성 요소는 [감사의 글과 서드파티 코드](../../ACKNOWLEDGEMENTS.md)에 정리되어 있습니다.
 
-**Elite Sound V1**은 [@nacho_web3](https://x.com/nacho_web3)가 개발하고 유지합니다. 생성 엔진은 오픈 소스 ACE Music V1 Flash(Apache 2.0)를 기반으로 합니다.
+**Elite Sound V1**은 [@nacho_web3_](https://x.com/nacho_web3_)가 개발하고 유지합니다. 생성 엔진은 오픈 소스 ACE Music V1 Flash(Apache 2.0)를 기반으로 합니다.
